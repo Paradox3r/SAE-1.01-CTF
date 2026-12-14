@@ -23,4 +23,21 @@ struct position {
     }
 }; // un type représentant une coordonnée dans la grille
 
+//struct pour les paramètres
+struct parametres {
+    char toucheHaut   = kToucheHautDefaut;
+    char toucheBas    = kToucheBasDefaut;
+    char toucheGauche = kToucheGaucheDefaut;
+    char toucheDroite = kToucheDroiteDefaut;
+
+    char symboleJoueur  = kSymboleJoueur1;
+    char symboleDrapeau = kSymboleArrivee;
+    char symboleMur     = kMUR;
+    char symboleVide    = kEmpty;
+
+    unsigned couleurJoueur  = KRouge;
+    unsigned couleurDrapeau = KBleu;
+    unsigned couleurMur     = KMagenta;
+};
+
 #endif // TYPE_H
