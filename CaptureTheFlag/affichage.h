@@ -6,6 +6,7 @@
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H
 #include <iostream>
+#include <vector>
 /**
  * @brief clearScreen clear le terminal
  */
@@ -19,10 +20,10 @@ void couleur (const unsigned & coul);
  * @brief afficherLabyrinthe affiche le labyrinthe dans le terminal
  * @param [in]labyrinthe : labyrinthe à afficher
  */
-void afficherLabyrinthe(const matrice2D& labyrinthe);
+void afficherLabyrinthe(const std::vector<std::vector<char>> & labyrinthe);
 /**
  * @brief showmatrice2D affiche la matrice dans le terminal
  * @param [in]mat : matrice à afficher
  */
-void showmatrice2D (const matrice2D & mat);
+void showmatrice2D (const std::vector<std::vector<char>> & mat);
 #endif // AFFICHAGE_H
