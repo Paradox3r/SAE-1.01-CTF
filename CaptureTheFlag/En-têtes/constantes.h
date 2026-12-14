@@ -32,3 +32,13 @@ const char kToucheDroiteDefaut ='d';
 constexpr unsigned int SAMPLE_RATE = 44100;
 constexpr double PI = 3.14159265358979323846;
 #endif // CONSTANTES_H
+
+//Constante pour la map de défaut
+const map<string, char> kConfigDefaut = {
+    {"toucheHaut",     kToucheHautDefaut},
+    {"toucheBas",      kToucheBasDefaut},
+    {"toucheGauche",   kToucheGaucheDefaut},
+    {"toucheDroite",   kToucheDroiteDefaut},
+    {"symboleJoueur",  kSymboleJoueur1},
+    {"symboleDrapeau", kSymboleArrivee}
+};
