@@ -1,0 +1,388 @@
+//les bibliothèques du C++ ici
+#include <iostream>
+#include <SFML/Audio.hpp>
+#include <SFML/System.hpp>
+#include <vector>
+#include <cmath>
+#include <cstdint>
+#include <stack>
+#include <algorithm>
+#include <random>
+#include <termios.h>
+#include <unistd.h>
+//les bibliothèques du C ici
+
+//les bibliothèques maison ici
+#include "myvect.h"
+#include "mystring.h"
+
+using namespace std;
+using namespace sf;
+
+
+// les fonctions ici
+typedef vector <char> ligne; // un type représentant une ligne de la grille
+typedef vector <ligne> matrice2D; // un type représentant la grille
+struct position {
+    unsigned abscisse;
+    unsigned ordonnee;
+
+    bool operator == (const position & autre) const
+    {
+        return (abscisse == autre.abscisse) && (ordonnee == autre.ordonnee);
+    }
+}; // un type représentant une coordonnée dans la grille
+
+const char kSymboleJoueur1 = 'X';
+const char kSymboleArrivee = 'O';
+const char kEmpty = ' ';
+constexpr char MUR    = '#';
+const unsigned KReset   (0);
+const unsigned KNoir    (30);
+const unsigned KRouge   (31);
+const unsigned KVert    (32);
+const unsigned KJaune   (33);
+const unsigned KBleu    (34);
+const unsigned KMagenta (35);
+const unsigned KCyan    (36);
+
+void clearScreen () {
+    cout << "\033[H\033[2J";
+}
+
+void couleur (const unsigned & coul) {
+    cout << "\033[" << coul <<"m";
+}
+
+// Vérifie si la cellule cible est dans les limites intérieures
+bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonnes) {
+    return (ordonnee > 0 && ordonnee < static_cast<int>(nbLignes) - 1 &&
+            abscisse > 0 && abscisse < static_cast<int>(nbColonnes) - 1);
+}
+void initmat (matrice2D & mat, unsigned nbligne, unsigned nbColumn, position & positionJoueur, position & posDrapeau)
+{
+    mat.resize(nbligne);
+    for (ligne & i : mat)
+    {
+        i.resize(nbColumn);
+        for (char & val : i)
+            val=kEmpty;
+    }
+    positionJoueur.abscisse = nbColumn-1;
+    positionJoueur.ordonnee = 0;
+    posDrapeau.abscisse = 0;
+    posDrapeau.ordonnee = nbligne-1;
+    mat[positionJoueur.ordonnee][positionJoueur.abscisse]=kSymboleJoueur1;
+    mat[posDrapeau.ordonnee][posDrapeau.abscisse]=kSymboleArrivee;
+}
+
+void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & joueur, position & drapeau) {
+    // 1. Initialiser toute la grille avec des murs
+    labyrinthe.assign(nbLignes, ligne(nbColonnes, MUR));
+
+    // Moteur aléatoire standard
+    random_device generateurMateriel;
+    mt19937 moteurAleatoire(generateurMateriel());
+
+    // Déplacements cardinaux (haut, bas, gauche, droite) de 2 cases
+    const int deltaOrdonnee[4] = {-2, 2, 0, 0};
+    const int deltaAbscisse[4] = {0, 0, -2, 2};
+
+    // 2. Point de départ pour creuser (abscisse = 1, ordonnee = 1)
+    position depart = {1, 1};
+    labyrinthe[depart.ordonnee][depart.abscisse] = kEmpty;
+
+    std::stack<position> pile;
+    pile.push(depart);
+
+    // 3. Boucle principale de retour sur trace (Backtracking)
+    while (!pile.empty()) {
+        position actuelle = pile.top();
+        vector<int> directions = {0, 1, 2, 3};
+        shuffle(directions.begin(), directions.end(), moteurAleatoire);
+
+        bool aAvance = false;
+
+        for (int dir : directions) {
+            int nouvelleOrdonnee = static_cast<int>(actuelle.ordonnee) + deltaOrdonnee[dir];
+            int nouvelleAbscisse = static_cast<int>(actuelle.abscisse) + deltaAbscisse[dir];
+
+            // Si la case à distance 2 est valide et n'a pas encore été visitée (est un mur)
+            if (estValide(nouvelleOrdonnee, nouvelleAbscisse, nbLignes, nbColonnes) &&
+                labyrinthe[nouvelleOrdonnee][nouvelleAbscisse] == MUR) {
+
+                unsigned murOrdonnee = static_cast<unsigned>(static_cast<int>(actuelle.ordonnee) + deltaOrdonnee[dir] / 2);
+                unsigned murAbscisse = static_cast<unsigned>(static_cast<int>(actuelle.abscisse) + deltaAbscisse[dir] / 2);
+
+                // Abattre le mur intermédiaire
+                labyrinthe[murOrdonnee][murAbscisse] = kEmpty;
+
+                // Ouvrir la nouvelle case
+                position suivante = {
+                    static_cast<unsigned>(nouvelleAbscisse),
+                    static_cast<unsigned>(nouvelleOrdonnee)
+                };
+                labyrinthe[suivante.ordonnee][suivante.abscisse] = kEmpty;
+
+                pile.push(suivante);
+                aAvance = true;
+                break;
+            }
+        }
+
+        // Si aucune direction n'est possible, on dépile
+        if (!aAvance) {
+            pile.pop();
+        }
+    }
+
+    // 4. Placer l'entrée (E) en haut et la sortie (S) en bas
+    labyrinthe[0][1] = kSymboleJoueur1;
+    joueur.abscisse = 1;
+    joueur.ordonnee = 0;
+
+    // Cherche un passage ouvert sur l'avant-dernière ligne pour percer la sortie
+    for (int col = static_cast<int>(nbColonnes) - 2; col >= 1; --col) {
+        if (labyrinthe[nbLignes - 2][col] == kEmpty) {
+            labyrinthe[nbLignes - 1][col] = kSymboleArrivee;
+            drapeau.abscisse = col;
+            drapeau.ordonnee = nbLignes-1;
+            break;
+        }
+    }
+}
+
+void afficherLabyrinthe(const matrice2D& labyrinthe) {
+    for (const ligne& uneLigne : labyrinthe) {
+        for (char cellule : uneLigne) {
+            cout << cellule << ' ';
+        }
+        cout << '\n';
+    }
+}
+
+void showmatrice2D (const matrice2D & mat)
+{
+    string limite (mat[0].size()*2, '-');
+    cout << ' ' <<  limite << endl;
+    for (const ligne & i : mat)
+    {
+        cout << '|';
+        for (const char & val : i)
+        {
+            if (val == kSymboleJoueur1)
+                couleur(KRouge);
+            else if (val == kSymboleArrivee)
+                couleur(KBleu);
+            else if (val == MUR)
+                couleur(KMagenta);
+            else if (val== kEmpty)
+                couleur(KCyan);
+            cout << val << ' ';
+            couleur(KReset);
+        }
+        cout << '|' << endl;
+    }
+    cout << ' ' << limite << endl;
+}
+
+void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup)
+{
+    switch (tolower(deplacement))
+    {
+    case 'z':
+        if (pos.ordonnee == 0 || mat[pos.ordonnee-1][pos.abscisse] == MUR)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos.ordonnee][pos.abscisse]=kEmpty;
+            --pos.ordonnee;
+            mat[pos.ordonnee][pos.abscisse]=kSymboleJoueur1;
+            ++nbCoup;
+        }
+        break;
+    case 'q':
+        if (pos.abscisse == 0 || mat[pos.ordonnee][pos.abscisse-1] == MUR)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos.ordonnee][pos.abscisse]=kEmpty;
+            --pos.abscisse;
+            mat[pos.ordonnee][pos.abscisse]=kSymboleJoueur1;
+            ++nbCoup;
+        }
+        break;
+    case 's':showmatrice2D(mat);
+        if (pos.ordonnee+1 >= mat.size() || mat[pos.ordonnee+1][pos.abscisse] == MUR)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos.ordonnee][pos.abscisse]=kEmpty;
+            ++pos.ordonnee;
+            mat[pos.ordonnee][pos.abscisse]=kSymboleJoueur1;
+            ++nbCoup;
+        }
+        break;
+    case 'd':
+        if (pos.abscisse+1 >= mat[0].size() || mat[pos.ordonnee][pos.abscisse+1]== MUR)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos.ordonnee][pos.abscisse]=kEmpty;
+            ++pos.abscisse;
+            mat[pos.ordonnee][pos.abscisse]=kSymboleJoueur1;
+            ++nbCoup;
+        }
+        break;
+    }
+}
+
+
+constexpr unsigned int SAMPLE_RATE = 44100;
+constexpr double PI = 3.14159265358979323846;
+
+void ajouter_note(vector<Int16>& buffer, double freq, double duree, double volume = 0.5) {
+    int nb_echantillons = static_cast<int>(SAMPLE_RATE * duree);
+    int attaque = static_cast<int>(SAMPLE_RATE * 0.01); // 10ms
+    int relache = static_cast<int>(SAMPLE_RATE * 0.03); // 30ms
+
+    for (int i = 0; i < nb_echantillons; ++i) {
+        double env = 1.0;
+        if (i < attaque) {
+            env = static_cast<double>(i) / attaque;
+        } else if (i > nb_echantillons - relache) {
+            env = static_cast<double>(nb_echantillons - i) / relache;
+        }
+
+        double t = static_cast<double>(i) / SAMPLE_RATE;
+        double onde = 0.7 * std::sin(2.0 * PI * freq * t) + 0.3 * sin(4.0 * PI * freq * t);
+
+        Int16 echantillon = static_cast<Int16>(onde * volume * env * 32767);
+        buffer.push_back(echantillon);
+    }
+}
+
+void ajouter_silence(std::vector<Int16>& buffer, double duree) {
+    int nb_echantillons = static_cast<int>(SAMPLE_RATE * duree);
+    buffer.insert(buffer.end(), nb_echantillons, 0);
+}
+
+void sonGagnant()
+{
+    vector<Int16> samples;
+
+    // Fréquences (Do5, Sol#4, La#4)
+    const double DO5   = 523.25;
+    const double SOLd4 = 415.30;
+    const double LAd4  = 466.16;
+
+    // Mélodie "Ta-ta-ta-DAAAA ! Ta-da-ta-DAAAAAAA !"
+    ajouter_note(samples, DO5, 0.12);
+    ajouter_silence(samples, 0.03);
+    ajouter_note(samples, DO5, 0.12);
+    ajouter_silence(samples, 0.03);
+    ajouter_note(samples, DO5, 0.12);
+    ajouter_silence(samples, 0.03);
+
+    ajouter_note(samples, DO5, 0.40);
+    ajouter_silence(samples, 0.03);
+
+    ajouter_note(samples, SOLd4, 0.35);
+    ajouter_silence(samples, 0.03);
+    ajouter_note(samples, LAd4, 0.35);
+    ajouter_silence(samples, 0.03);
+
+    ajouter_note(samples, DO5, 0.20);
+    ajouter_silence(samples, 0.05);
+    ajouter_note(samples, LAd4, 0.15);
+    ajouter_silence(samples, 0.02);
+    ajouter_note(samples, DO5, 0.85);
+
+    // Chargement des échantillons bruts dans le SoundBuffer SFML (1 canal = Mono)
+    SoundBuffer buffer;
+    if (!buffer.loadFromSamples(samples.data(), samples.size(), 1, SAMPLE_RATE)) {
+        cerr << "Erreur lors du chargement des samples audio." << endl;
+    }
+
+    // Lecture du son (asynchrone par défaut dans SFML)
+    Sound sound(buffer);
+    sound.play();
+
+    // Dans un programme console sans boucle de jeu, on attend la fin de la lecture
+    while (sound.getStatus() == Sound::Playing) {
+        sleep(milliseconds(50));
+    }
+}
+
+// Fonction POSIX pour lire un caractère sans Entrée et sans l'afficher
+char getch() {
+    char buf = 0;
+    struct termios old_tio, new_tio;
+
+    tcgetattr(STDIN_FILENO, &old_tio); // Sauvegarde des paramètres actuels
+    new_tio = old_tio;
+    new_tio.c_lflag &= ~(ICANON | ECHO); // Désactivation du mode canonique et de l'écho
+    tcsetattr(STDIN_FILENO, TCSANOW, &new_tio); // Application des nouveaux paramètres
+
+    read(STDIN_FILENO, &buf, 1); // Lecture d'un seul caractère
+
+    tcsetattr(STDIN_FILENO, TCSANOW, &old_tio); // Restauration des paramètres initiaux
+    return buf;
+}
+void ppal(matrice2D & mat, unsigned & nbligne, unsigned & nbcolonne, position & joueur, position & drapeau, ushort & nbcoup)
+{
+    nbcoup = 0;
+    genererLabyrinthe(mat, nbligne, nbcolonne, joueur, drapeau);
+    showmatrice2D(mat);
+    while(!(joueur == drapeau))
+    {
+
+        char mouv;
+        cout << "Saisissez un mouvement" << endl;
+        mouv =getch();
+        clearScreen();
+        moveToken(mat, mouv, joueur, nbcoup);
+        showmatrice2D(mat);
+    }
+    sonGagnant();
+    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+}
+
+int main() {
+    position Joueur;
+    position Drapeau;
+    matrice2D mat;
+    ushort nbCoup;
+    unsigned nbLignes = 0;
+    unsigned nbColonnes = 0;
+    // Source Monsieur Casali
+    cout << "Entrez le nombre de lignes (minimum 5) : ";
+    cin >> nbLignes;
+
+    cout << "Entrez le nombre de colonnes (minimum 5) : ";
+    cin >> nbColonnes;
+
+    if (nbLignes < 5) nbLignes = 5;
+    if (nbColonnes < 5) nbColonnes = 5;
+
+    if (nbLignes % 2 == 0) {
+        ++nbLignes;
+        cout << "(Ajustement a " << nbLignes << " lignes pour un cadre regulier)\n";
+    }
+    if (nbColonnes % 2 == 0) {
+        ++nbColonnes;
+        cout << "(Ajustement a " << nbColonnes << " colonnes pour un cadre regulier)\n";
+    }
+    ppal(mat, nbLignes, nbColonnes, Joueur, Drapeau, nbCoup);
+
+
+    return 0;
+}
