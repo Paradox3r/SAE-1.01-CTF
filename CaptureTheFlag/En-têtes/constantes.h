@@ -1,16 +1,18 @@
 /**
  * @date Decembre 2026
- * @author E. Rys, A. Maiolo, L. Mas
+ * @author A. Casali
  * @brief Constantes utilisées par le main.
 */
 
 #ifndef CONSTANTES_H
 #define CONSTANTES_H
-
+//Constantes pour les symboles
 const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
 const char kEmpty = ' ';
 constexpr char MUR    = '#';
+
+//Constante pour les couleurs
 const unsigned KReset   (0);
 const unsigned KNoir    (30);
 const unsigned KRouge   (31);
@@ -19,6 +21,12 @@ const unsigned KJaune   (33);
 const unsigned KBleu    (34);
 const unsigned KMagenta (35);
 const unsigned KCyan    (36);
+
+//Constante pour les touches
+const char kToucheHautDefaut ='z';
+const char kToucheBasDefaut ='s';
+const char kToucheGaucheDefaut ='q';
+const char kToucheDroiteDefaut ='d';
 
 //Constantes utilisées pour la musique
 constexpr unsigned int SAMPLE_RATE = 44100;
