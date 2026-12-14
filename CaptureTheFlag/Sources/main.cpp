@@ -20,7 +20,7 @@
 #include "constantes.h"
 #include "affichage.h"
 #include "type.h"
-#include "musique.h"
+#include "musiques.h"
 using namespace std;
 using namespace sf;
 
