@@ -10,7 +10,7 @@
 const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
 const char kEmpty = ' ';
-constexpr char MUR    = '#';
+constexpr char kMUR    = '#';
 
 //Constante pour les couleurs
 const unsigned KReset   (0);
