@@ -1,7 +1,7 @@
 /**
  * @date Decembre 2026
  * @author E. Rys, A. Maiolo, L. Mas
- * @brief Constantes utilisées par le main.
+ * @brief Fonctions pour l'affichage.
 */
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H
