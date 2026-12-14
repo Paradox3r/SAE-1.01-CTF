@@ -8,10 +8,12 @@
 #include <iostream>
 #include <vector>
 /**
+ * @author A. Casali
  * @brief clearScreen clear le terminal
  */
 void clearScreen ();
 /**
+ * @author A. Casali
  * @brief couleur change la couleur d'écriture
  * @param [in]coul : couleur que l'on veut utiliser
  */
