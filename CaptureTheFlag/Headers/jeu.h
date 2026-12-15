@@ -22,7 +22,7 @@ void initmat (matrice2D & mat, unsigned nbligne, unsigned nbColumn, position & p
  * @param pos[in] : position actuelle du joueur
  * @param nbCoup[in] : nombre de coups joués
  */
-void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup);
+void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup, parametres & params);
 
 
 /**
@@ -43,6 +43,20 @@ char getch();
  * @param nbcoup[in out] : nombre des coups actualisé en temps réel
  */
 void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
-          position & joueur, position & drapeau, ushort & nbcoup);
+          position & joueur, position & drapeau, ushort & nbcoup, const std::string & nomFichierConfig);
 
+/**
+ * @brief chargerConfigYAML
+ * @param nomFichier
+ * @param configDefaut
+ * @return
+ */
+std::map<std::string, char> chargerConfigYAML (const std::string & nomFichier, const std::map<std::string, char> & configDefaut);
+
+/**
+ * @brief initParams
+ * @param params
+ * @param nomFichierConfig
+ */
+void initParams (parametres & params, const std::string & nomFichierConfig);
 #endif // JEU_H
