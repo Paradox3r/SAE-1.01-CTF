@@ -8,7 +8,7 @@
 #define LABYRINTHE_H
 #include <random>
 #include <stack>
-
+#include "type.h"
 /**
  * @brief estValide : Vérifie si la cellule cible est dans les limites intérieures
  * @param [in] ordonnee : ordonnee du point
@@ -28,4 +28,16 @@ bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonne
  * @param [in] drapeau : drapeau
  */
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & joueur, position & drapeau);
+
+/**
+ * @brief initJeuFichier
+ * @param nomFichier
+ * @param mat
+ * @param posJoueur
+ * @param posDrapeau
+ * @param params
+ * @return
+ */
+bool initJeuFichier (const std::string & nomFichier, matrice2D & mat, position & posJoueur,
+                    position & posDrapeau, const parametres & params);
 #endif // LABYRINTHE_H
