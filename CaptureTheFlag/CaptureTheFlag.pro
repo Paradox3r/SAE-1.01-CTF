@@ -1,27 +1,31 @@
+
 QT -= gui
 
 CONFIG += c++17 console
 CONFIG -= app_bundle
 
-# Aucun warning toléré
 QMAKE_CXXFLAGS += -Wall -Wextra -pedantic
 
 SOURCES += \
-    main.cpp \
-    labyrinthe.cpp \
-    affichage.cpp \
-    jeu.cpp \
-    chemin.cpp \
-    scores.cpp
+    Sources/main.cpp \
+    Sources/labyrinthe.cpp \
+    Sources/affichage.cpp \
+    Sources/jeu.cpp \
+    Sources/chemin.cpp \
+    Sources/scores.cpp \
+    Sources/musiques.cpp
 
 HEADERS += \
-    type.h \
-    constantes.h \
-    labyrinthe.h \
-    affichage.h \
-    jeu.h \
-    chemin.h \
-    scores.h
+    En-têtes/type.h \
+    En-têtes/constantes.h \
+    En-têtes/labyrinthe.h \
+    En-têtes/affichage.h \
+    En-têtes/jeu.h \
+    En-têtes/chemin.h \
+    En-têtes/scores.h \
+    En-têtes/musiques.h
+
+INCLUDEPATH += En-têtes
 
 DISTFILES += \
     regles.txt \
