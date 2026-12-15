@@ -7,6 +7,7 @@
 #define AFFICHAGE_H
 #include <iostream>
 #include <vector>
+#include "type.h"
 /**
  * @author A. Casali
  * @brief clearScreen clear le terminal
@@ -27,5 +28,11 @@ void afficherLabyrinthe(const std::vector<std::vector<char>> & labyrinthe);
  * @brief showmatrice2D affiche la matrice dans le terminal
  * @param [in]mat : matrice à afficher
  */
-void showmatrice2D (const std::vector<std::vector<char>> & mat);
+void showmatrice2D (const std::vector<std::vector<char>> & mat, parametres & params);
+
+/**
+ * @brief afficherScores
+ * @param scores
+ */
+void afficherScores(const std::vector<score> & scores);
 #endif // AFFICHAGE_H
