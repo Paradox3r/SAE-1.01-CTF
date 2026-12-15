@@ -8,7 +8,7 @@
 
 #ifndef TYPE_H
 #define TYPE_H
-
+#include <map>
 #include <vector>
 #include "constantes.h"
 typedef std::vector <char> ligne; // un type représentant une ligne de la grille
@@ -38,6 +38,12 @@ struct parametres {
     unsigned couleurJoueur  = KRouge;
     unsigned couleurDrapeau = KBleu;
     unsigned couleurMur     = KMagenta;
+};
+
+struct score {
+    std::string pseudo;
+    unsigned nbCoups;
+    std::string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
 };
 
 #endif // TYPE_H
