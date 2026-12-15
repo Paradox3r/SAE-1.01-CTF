@@ -31,7 +31,7 @@ void afficherLabyrinthe(const matrice2D& labyrinthe) {
     }
 }
 
-void showmatrice2D (const matrice2D & mat)
+void showmatrice2D (const matrice2D & mat, parametres & params)
 {
     string limite (mat[0].size()*2, '-');
     cout << ' ' <<  limite << endl;
@@ -40,13 +40,13 @@ void showmatrice2D (const matrice2D & mat)
         cout << '|';
         for (const char & val : i)
         {
-            if (val == kSymboleJoueur1)
+            if (val == params.symboleJoueur)
                 couleur(KRouge);
-            else if (val == kSymboleArrivee)
+            else if (val == params.symboleDrapeau)
                 couleur(KBleu);
-            else if (val == kMUR)
+            else if (val == params.symboleMur)
                 couleur(KMagenta);
-            else if (val== kEmpty)
+            else if (val== params.symboleVide)
                 couleur(KCyan);
             cout << val << ' ';
             couleur(KReset);
@@ -54,4 +54,17 @@ void showmatrice2D (const matrice2D & mat)
         cout << '|' << endl;
     }
     cout << ' ' << limite << endl;
+}
+
+void afficherScores(const vector<score> & scores)
+{
+    cout << "===== TOP 10 =====" << endl;
+
+    for (unsigned i = 0; i < scores.size(); i++)
+    {
+        cout << i + 1 << ". "
+             << scores[i].pseudo << " : "
+             << scores[i].nbCoups << " coups"
+             << endl;
+    }
 }
