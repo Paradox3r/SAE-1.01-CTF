@@ -6,7 +6,7 @@
 #include "chemin.h"
 #include "labyrinthe.h"
 #include "scores.h"
-
+#include <fstream>
 using namespace std;
 
 bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonnes) {
@@ -88,4 +88,75 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
             break;
         }
     }
+}
+
+bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJoueur,
+                    position & posDrapeau, const parametres & params)
+{
+    ifstream fichier(nomFichier);
+
+    if (!fichier.is_open())
+        return false;
+
+    string ligne;
+
+    unsigned nbLignes;
+    unsigned nbColonnes;
+
+    // Lecture du nombre de lignes
+    getline(fichier, ligne);
+    nbLignes = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture du nombre de colonnes
+    getline(fichier, ligne);
+    nbColonnes = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture de la position du joueur
+    getline(fichier, ligne); // joueur:
+
+    getline(fichier, ligne); // ordonnee
+    posJoueur.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+    getline(fichier, ligne); // abscisse
+    posJoueur.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture de la position du drapeau
+    getline(fichier, ligne); // drapeau:
+
+    getline(fichier, ligne); // ordonnee
+    posDrapeau.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+    getline(fichier, ligne); // abscisse
+    posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture de la grille
+    getline(fichier, ligne); // grille:
+
+    mat.resize(nbLignes);
+
+    for (unsigned i = 0; i < nbLignes; i++)
+    {
+        getline(fichier, ligne);
+
+        mat[i].resize(nbColonnes);
+
+        for (unsigned j = 0; j < nbColonnes; j++)
+        {
+            if (ligne[j + 2] == '#')
+                mat[i][j] = params.symboleMur;
+            else
+                mat[i][j] = params.symboleVide;
+        }
+    }
+
+    // Placement du joueur et du drapeau
+    mat[posJoueur.ordonnee][posJoueur.abscisse]
+        = params.symboleJoueur;
+
+    mat[posDrapeau.ordonnee][posDrapeau.abscisse]
+        = params.symboleDrapeau;
+
+    fichier.close();
+
+    return true;
 }
