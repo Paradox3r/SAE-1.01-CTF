@@ -27,11 +27,10 @@ void initmat (matrice2D & mat, unsigned nbligne, unsigned nbColumn, position & p
 }
 
 
-void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup, parametres & params)
+void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup, const parametres & params)
 {
-    switch (tolower(deplacement))
+    if(tolower(deplacement) == params.toucheHautJ1)
     {
-    case 'z':
         if (pos.ordonnee == 0 || mat[pos.ordonnee-1][pos.abscisse] == params.symboleMur)
         {
             cout << "mouvement illégal" << endl;
@@ -43,8 +42,9 @@ void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCo
             mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
             ++nbCoup;
         }
-        break;
-    case 'q':
+    }
+    else if (tolower(deplacement) == params.toucheGaucheJ1)
+    {
         if (pos.abscisse == 0 || mat[pos.ordonnee][pos.abscisse-1] == params.symboleMur)
         {
             cout << "mouvement illégal" << endl;
@@ -56,8 +56,9 @@ void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCo
             mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
             ++nbCoup;
         }
-        break;
-    case 's':
+    }
+    else if (tolower(deplacement) == params.toucheBasJ1)
+    {
         if (pos.ordonnee+1 >= mat.size() || mat[pos.ordonnee+1][pos.abscisse] == params.symboleMur)
         {
             cout << "mouvement illégal" << endl;
@@ -69,8 +70,9 @@ void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCo
             mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
             ++nbCoup;
         }
-        break;
-    case 'd':
+    }
+    else if (tolower(deplacement) == params.toucheDroiteJ1)
+    {
         if (pos.abscisse+1 >= mat[0].size() || mat[pos.ordonnee][pos.abscisse+1]== params.symboleMur)
         {
             cout << "mouvement illégal" << endl;
@@ -82,9 +84,118 @@ void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCo
             mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
             ++nbCoup;
         }
-        break;
     }
 }
+
+void moveToken2J (matrice2D & mat, char deplacement, position & pos1,
+                 position & pos2, const parametres & params)
+{
+    if(tolower(deplacement) == params.toucheHautJ1)
+    {
+        if (pos1.ordonnee == 0 || mat[pos1.ordonnee-1][pos1.abscisse] == params.symboleMur)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos1.ordonnee][pos1.abscisse]=params.symboleVide;
+            --pos1.ordonnee;
+            mat[pos1.ordonnee][pos1.abscisse]=params.symboleJoueur1;
+        }
+    }
+    else if(tolower(deplacement) == params.toucheGaucheJ1)
+    {
+        if (pos1.abscisse == 0 || mat[pos1.ordonnee][pos1.abscisse-1] == params.symboleMur)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos1.ordonnee][pos1.abscisse]=params.symboleVide;
+            --pos1.abscisse;
+            mat[pos1.ordonnee][pos1.abscisse]=params.symboleJoueur1;
+        }
+    }
+    else if(tolower(deplacement) == params.toucheBasJ1)
+    {
+        if (pos1.ordonnee+1 >= mat.size() || mat[pos1.ordonnee+1][pos1.abscisse] == params.symboleMur)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos1.ordonnee][pos1.abscisse]=params.symboleVide;
+            ++pos1.ordonnee;
+            mat[pos1.ordonnee][pos1.abscisse]=params.symboleJoueur1;
+        }
+    }
+    else if(tolower(deplacement) == params.toucheDroiteJ1)
+    {
+        if (pos1.abscisse+1 >= mat[0].size() || mat[pos1.ordonnee][pos1.abscisse+1]== params.symboleMur)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos1.ordonnee][pos1.abscisse]=params.symboleVide;
+            ++pos1.abscisse;
+            mat[pos1.ordonnee][pos1.abscisse]=params.symboleJoueur1;
+        }
+    }
+    else if(tolower(deplacement) == params.toucheHautJ2)
+    {
+        if (pos2.ordonnee == 0 || mat[pos2.ordonnee-1][pos2.abscisse] == params.symboleMur)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos2.ordonnee][pos2.abscisse]=params.symboleVide;
+            --pos2.ordonnee;
+            mat[pos2.ordonnee][pos2.abscisse]=params.symboleJoueur2;
+        }
+    }
+    else if(tolower(deplacement) == params.toucheGaucheJ2)
+    {
+        if (pos2.abscisse == 0 || mat[pos2.ordonnee][pos2.abscisse-1] == params.symboleMur)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos2.ordonnee][pos2.abscisse]=params.symboleVide;
+            --pos2.abscisse;
+            mat[pos2.ordonnee][pos2.abscisse]=params.symboleJoueur2;
+        }
+    }
+    else if(tolower(deplacement) == params.toucheBasJ2)
+    {
+        if (pos2.ordonnee+1 >= mat.size() || mat[pos2.ordonnee+1][pos2.abscisse] == params.symboleMur)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos2.ordonnee][pos2.abscisse]=params.symboleVide;
+            ++pos2.ordonnee;
+            mat[pos2.ordonnee][pos2.abscisse]=params.symboleJoueur2;
+        }
+    }
+    else if(tolower(deplacement) == params.toucheDroiteJ2)
+    {
+        if (pos2.abscisse+1 >= mat[0].size() || mat[pos2.ordonnee][pos2.abscisse+1]== params.symboleMur)
+        {
+            cout << "mouvement illégal" << endl;
+        }
+        else
+        {
+            mat[pos2.ordonnee][pos2.abscisse]=params.symboleVide;
+            ++pos2.abscisse;
+            mat[pos2.ordonnee][pos2.abscisse]=params.symboleJoueur2;
+        }
+    }
+}
+
 
 // Fonction POSIX pour lire un caractère sans Entrée et sans l'afficher
 char getch() {
@@ -135,6 +246,24 @@ void initParams (parametres & params, const string & nomFichierConfig)
     params.symboleVide = para["symboleVide"];
 }
 
+void initParams2J (parametres & params, const string & nomFichierConfig)
+{
+    map<string, char> para = chargerConfigYAML(nomFichierConfig, kConfigDefaut);
+    params.toucheHautJ1 = para["toucheHautJ1"];
+    params.toucheBasJ1 = para["toucheBasJ1"];
+    params.toucheDroiteJ1 = para["toucheDroiteJ1"];
+    params.toucheGaucheJ1 = para["toucheGaucheJ1"];
+    params.symboleJoueur1 = para["symboleJoueur1"];
+    params.toucheHautJ2 = para["toucheHautJ2"];
+    params.toucheBasJ2 = para["toucheBasJ2"];
+    params.toucheDroiteJ2 = para["toucheDroiteJ2"];
+    params.toucheGaucheJ2 = para["toucheGaucheJ2"];
+    params.symboleJoueur2 = para["symboleJoueur2"];
+    params.symboleDrapeau = para["symboleDrapeau"];
+    params.symboleMur = para["symboleMur"];
+    params.symboleVide = para["symboleVide"];
+}
+
 void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
           position & joueur, position & drapeau, ushort & nbcoup, const string & nomFichierConfig)
 {
@@ -156,4 +285,28 @@ void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
     }
     sonGagnant();
     cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+}
+
+void course2J(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
+          position & joueur1, position & joueur2, position & drapeau, ushort & nbcoup, const string & nomFichierConfig)
+{
+    parametres params;
+    if(nomFichierConfig!= " ")
+        initParams2J(params, nomFichierConfig);
+    genererLabyrinthe(mat, nbligne, nbcolonne, joueur1, drapeau);
+    showmatrice2D(mat, params);
+    while(!((joueur1 == drapeau) || (joueur2 == drapeau)))
+    {
+
+        char mouv;
+        mouv =getch();
+        clearScreen();
+        moveToken2J(mat, mouv, joueur1, joueur2, params);
+        showmatrice2D(mat, params);
+    }
+    sonGagnant();
+    if (joueur1 == drapeau)
+        cout << "Bravo le joueur 1 a gagné";
+    else
+        cout << "Bravo le joueur 2 a gagné";
 }
