@@ -40,7 +40,7 @@ void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCo
         {
             mat[pos.ordonnee][pos.abscisse]=params.symboleVide;
             --pos.ordonnee;
-            mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur;
+            mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
             ++nbCoup;
         }
         break;
@@ -53,7 +53,7 @@ void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCo
         {
             mat[pos.ordonnee][pos.abscisse]=params.symboleVide;
             --pos.abscisse;
-            mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur;
+            mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
             ++nbCoup;
         }
         break;
@@ -66,7 +66,7 @@ void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCo
         {
             mat[pos.ordonnee][pos.abscisse]=params.symboleVide;
             ++pos.ordonnee;
-            mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur;
+            mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
             ++nbCoup;
         }
         break;
@@ -79,24 +79,11 @@ void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCo
         {
             mat[pos.ordonnee][pos.abscisse]=params.symboleVide;
             ++pos.abscisse;
-            mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur;
+            mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
             ++nbCoup;
         }
         break;
     }
-}
-
-void initParams (parametres & params, const string & nomFichierConfig)
-{
-    map<string, char> para = chargerConfigYAML(nomFichierConfig, kConfigDefaut);
-    params.toucheHaut = para["toucheHaut"];
-    params.toucheBas = para["toucheBas"];
-    params.toucheDroite = para["toucheDroite"];
-    params.toucheGauche = para["toucheGauche"];
-    params.symboleJoueur = para["symboleJoueur"];
-    params.symboleDrapeau = para["symboleDrapeau"];
-    params.symboleMur = para["symboleMur"];
-    params.symboleVide = para["symboleVide"];
 }
 
 // Fonction POSIX pour lire un caractère sans Entrée et sans l'afficher
@@ -115,28 +102,6 @@ char getch() {
     return buf;
 }
 
-
-void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
-          position & joueur, position & drapeau, ushort & nbcoup, const string & nomFichierConfig)
-{
-    nbcoup = 0;
-    parametres params;
-    initParams(params, nomFichierConfig);
-    genererLabyrinthe(mat, nbligne, nbcolonne, joueur, drapeau);
-    showmatrice2D(mat, params);
-    while(!(joueur == drapeau))
-    {
-
-        char mouv;
-        cout << "Saisissez un mouvement" << endl;
-        mouv =getch();
-        clearScreen();
-        moveToken(mat, mouv, joueur, nbcoup, params);
-        showmatrice2D(mat, params);
-    }
-    sonGagnant();
-    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
-}
 map<string, char> chargerConfigYAML (const string & nomFichier, const map<string, char> & configDefaut)
 {
 
@@ -157,4 +122,38 @@ map<string, char> chargerConfigYAML (const string & nomFichier, const map<string
 
 }
 
+void initParams (parametres & params, const string & nomFichierConfig)
+{
+    map<string, char> para = chargerConfigYAML(nomFichierConfig, kConfigDefaut);
+    params.toucheHaut = para["toucheHaut"];
+    params.toucheBas = para["toucheBas"];
+    params.toucheDroite = para["toucheDroite"];
+    params.toucheGauche = para["toucheGauche"];
+    params.symboleJoueur1 = para["symboleJoueur1"];
+    params.symboleDrapeau = para["symboleDrapeau"];
+    params.symboleMur = para["symboleMur"];
+    params.symboleVide = para["symboleVide"];
+}
 
+void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
+          position & joueur, position & drapeau, ushort & nbcoup, const string & nomFichierConfig)
+{
+    nbcoup = 0;
+    parametres params;
+    if(nomFichierConfig!= " ")
+        initParams(params, nomFichierConfig);
+    genererLabyrinthe(mat, nbligne, nbcolonne, joueur, drapeau);
+    showmatrice2D(mat, params);
+    while(!(joueur == drapeau))
+    {
+
+        char mouv;
+        cout << "Saisissez un mouvement" << endl;
+        mouv =getch();
+        clearScreen();
+        moveToken(mat, mouv, joueur, nbcoup, params);
+        showmatrice2D(mat, params);
+    }
+    sonGagnant();
+    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+}
