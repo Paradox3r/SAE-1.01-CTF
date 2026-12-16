@@ -10,6 +10,7 @@
 #include <string>
 //Constantes pour les symboles
 const char kSymboleJoueur1 = 'X';
+const char kSymboleJoueur2 = 'Y';
 const char kSymboleArrivee = 'O';
 const char kEmpty = ' ';
 constexpr char kMUR    = '#';
@@ -25,10 +26,15 @@ const unsigned KMagenta (35);
 const unsigned KCyan    (36);
 
 //Constante pour les touches
-const char kToucheHautDefaut ='z';
-const char kToucheBasDefaut ='s';
-const char kToucheGaucheDefaut ='q';
-const char kToucheDroiteDefaut ='d';
+const char kToucheHautJ1Defaut ='z';
+const char kToucheBasJ1Defaut ='s';
+const char kToucheGaucheJ1Defaut ='q';
+const char kToucheDroiteJ1Defaut ='d';
+
+const char kToucheHautJ2Defaut ='i';
+const char kToucheBasJ2Defaut ='k';
+const char kToucheGaucheJ2Defaut ='j';
+const char kToucheDroiteJ2Defaut ='l';
 
 //Constantes utilisées pour la musique
 constexpr unsigned int SAMPLE_RATE = 44100;
@@ -36,10 +42,10 @@ constexpr double PI = 3.14159265358979323846;
 
 //Constante pour la map de défaut
 const std::map<std::string, char> kConfigDefaut = {
-    {"toucheHaut",     kToucheHautDefaut},
-    {"toucheBas",      kToucheBasDefaut},
-    {"toucheGauche",   kToucheGaucheDefaut},
-    {"toucheDroite",   kToucheDroiteDefaut},
+    {"toucheHautJ1",     kToucheHautJ1Defaut},
+    {"toucheBasJ1",      kToucheBasJ1Defaut},
+    {"toucheGaucheJ1",   kToucheGaucheJ1Defaut},
+    {"toucheDroiteJ1",   kToucheDroiteJ1Defaut},
     {"symboleJoueur",  kSymboleJoueur1},
     {"symboleDrapeau", kSymboleArrivee}
 };
