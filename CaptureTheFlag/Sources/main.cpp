@@ -52,7 +52,7 @@ int main() {
         ++nbColonnes;
         cout << "(Ajustement a " << nbColonnes << " colonnes pour un cadre regulier)\n";
     }
-    ppal(mat, nbLignes, nbColonnes, Joueur, Drapeau, nbCoup, "test");
+    ppal(mat, nbLignes, nbColonnes, Joueur, Drapeau, nbCoup, " ");
 
 
     return 0;
