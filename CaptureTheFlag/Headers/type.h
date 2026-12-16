@@ -25,12 +25,18 @@ struct position {
 
 //struct pour les paramètres
 struct parametres {
-    char toucheHaut   = kToucheHautDefaut;
-    char toucheBas    = kToucheBasDefaut;
-    char toucheGauche = kToucheGaucheDefaut;
-    char toucheDroite = kToucheDroiteDefaut;
+    char toucheHautJ1   = kToucheHautJ1Defaut;
+    char toucheBasJ1    = kToucheBasJ1Defaut;
+    char toucheGaucheJ1 = kToucheGaucheJ1Defaut;
+    char toucheDroiteJ1 = kToucheDroiteJ1Defaut;
 
-    char symboleJoueur  = kSymboleJoueur1;
+    char toucheHautJ2   = kToucheHautJ2Defaut;
+    char toucheBasJ2   = kToucheBasJ2Defaut;
+    char toucheGaucheJ2 = kToucheGaucheJ2Defaut;
+    char toucheDroiteJ2 = kToucheDroiteJ2Defaut;
+
+    char symboleJoueur1  = kSymboleJoueur1;
+    char symboleJoueur2  = kSymboleJoueur2;
     char symboleDrapeau = kSymboleArrivee;
     char symboleMur     = kMUR;
     char symboleVide    = kEmpty;
