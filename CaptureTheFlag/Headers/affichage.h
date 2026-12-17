@@ -54,14 +54,14 @@ void visionClair (const matrice2D & mat, position & joueur, parametres & params)
 void visionSombre (const matrice2D & mat, position & joueur, parametres & params);
 
 /**
- * @author A. Casali
+ * @author A. Maiolo E. Rys L. Mas
  * @brief pause fait une pause dans le programme
  * @param [in]ms : durée de la pause en millisecondes
  */
 void pause(int ms);
 
 /**
- * @author A. Casali
+ * @author A. Maiolo E. Rys L. Mas
  * @brief afficherLogo affiche 3 logos côte à côte, ligne par ligne
  * @param [in]l1 : logo de gauche
  * @param [in]l2 : logo du milieu
@@ -71,7 +71,7 @@ void pause(int ms);
 void afficherLogo(const BigL& l1, const BigL& l2, const BigL& l3, int delais);
 
 /**
- * @author A. Casali
+ * @author A. Maiolo E. Rys L. Mas
  * @brief transformationLogo transforme un caractère de chacun des 2 logos '+' en caractère du 'C'
  * @param [in]i : étape de l'animation (0 à kNbCases - 1)
  * @param [in,out]d2 : logo du milieu
@@ -80,7 +80,7 @@ void afficherLogo(const BigL& l1, const BigL& l2, const BigL& l3, int delais);
 void transformationLogo(int i, BigL& d2, BigL& d3);
 
 /**
- * @author A. Casali
+ * @author A. Maiolo E. Rys L. Mas
  * @brief afficherMenu affiche le menu principal
  */
 void afficherMenu();
