@@ -33,27 +33,29 @@ void afficherLabyrinthe(const matrice2D& labyrinthe) {
 
 void showmatrice2D (const matrice2D & mat, parametres & params)
 {
-    string limite (mat[0].size()*2, '-');
-    cout << ' ' <<  limite << endl;
+    string limite (mat[0].size(), '-');
+    cout << limite << endl;
     for (const ligne & i : mat)
     {
         cout << '|';
         for (const char & val : i)
         {
-            if (val == params.symboleJoueur)
+            if (val == params.symboleJoueur1)
                 couleur(KRouge);
+            else if (val == params.symboleJoueur2)
+                couleur(KVert);
             else if (val == params.symboleDrapeau)
                 couleur(KBleu);
             else if (val == params.symboleMur)
                 couleur(KMagenta);
             else if (val== params.symboleVide)
                 couleur(KCyan);
-            cout << val << ' ';
+            cout << val ;
             couleur(KReset);
         }
         cout << '|' << endl;
     }
-    cout << ' ' << limite << endl;
+    cout << limite << endl;
 }
 
 void afficherScores(const vector<score> & scores)
