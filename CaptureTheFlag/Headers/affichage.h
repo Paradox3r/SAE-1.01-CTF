@@ -35,4 +35,19 @@ void showmatrice2D (const std::vector<std::vector<char>> & mat, parametres & par
  * @param scores
  */
 void afficherScores(const std::vector<score> & scores);
+/**
+ * @brief visionClair
+ * @param mat
+ * @param joueur
+ * @param params
+ */
+void visionClair (const matrice2D & mat, position & joueur, parametres & params);
+
+/**
+ * @brief visionSombre
+ * @param mat
+ * @param joueur
+ * @param params
+ */
+void visionSombre (const matrice2D & mat, position & joueur, parametres & params);
 #endif // AFFICHAGE_H
