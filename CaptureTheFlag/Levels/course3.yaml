@@ -2,16 +2,16 @@ nbLignes: 31
 nbColonnes: 101
 joueur1:
   ordonnee: 0
-  abscisse: 43
+  abscisse: 45
 joueur2:
   ordonnee: 0
-  abscisse: 91
+  abscisse: 93
 drapeau1:
   ordonnee: 30
-  abscisse: 35
+  abscisse: 37
 drapeau2:
   ordonnee: 30
-  abscisse: 75
+  abscisse: 77
 grille: |
 #############################################A###############################################B#######
 #     #               #                         #           #       #       #     #   #           # #
