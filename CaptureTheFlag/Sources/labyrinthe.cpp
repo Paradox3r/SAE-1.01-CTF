@@ -160,3 +160,98 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
 
     return true;
 }
+
+bool initJeuFichier2J (const string & nomFichier, matrice2D & mat, position & posJoueur1, position & posJoueur2,
+                    position & posDrapeau1, position & posDrapeau2, const parametres & params)
+{
+    ifstream fichier(nomFichier);
+
+    if (!fichier.is_open())
+        return false;
+
+    string ligne;
+
+    unsigned nbLignes;
+    unsigned nbColonnes;
+
+    // Lecture du nombre de lignes
+    getline(fichier, ligne);
+    nbLignes = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture du nombre de colonnes
+    getline(fichier, ligne);
+    nbColonnes = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture de la position du joueur1
+    getline(fichier, ligne); // joueur1:
+
+    getline(fichier, ligne); // ordonnee
+    posJoueur1.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+    getline(fichier, ligne); // abscisse
+    posJoueur1.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture de la position du joueur2
+    getline(fichier, ligne); // joueur2:
+
+    getline(fichier, ligne); // ordonnee
+    posJoueur2.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+    getline(fichier, ligne); // abscisse
+    posJoueur2.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture de la position du drapeau1
+    getline(fichier, ligne); // drapeau1:
+
+    getline(fichier, ligne); // ordonnee
+    posDrapeau1.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+    getline(fichier, ligne); // abscisse
+    posDrapeau1.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture de la position du drapeau2
+    getline(fichier, ligne); // drapeau2:
+
+    getline(fichier, ligne); // ordonnee
+    posDrapeau2.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+    getline(fichier, ligne); // abscisse
+    posDrapeau2.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+
+    // Lecture de la grille
+    getline(fichier, ligne); // grille:
+
+    mat.resize(nbLignes);
+
+    for (unsigned i = 0; i < nbLignes; i++)
+    {
+        getline(fichier, ligne);
+
+        mat[i].resize(nbColonnes);
+
+        for (unsigned j = 0; j < nbColonnes; j++)
+        {
+            if (ligne[j] == '#')
+                mat[i][j] = params.symboleMur;
+            else
+                mat[i][j] = params.symboleVide;
+        }
+    }
+
+    // Placement des joueurs et drapeaux
+    mat[posJoueur1.ordonnee][posJoueur1.abscisse]
+        = params.symboleJoueur1;
+
+    mat[posJoueur2.ordonnee][posJoueur2.abscisse]
+        = params.symboleJoueur2;
+
+    mat[posDrapeau1.ordonnee][posDrapeau1.abscisse]
+        = params.symboleDrapeau;
+
+    mat[posDrapeau2.ordonnee][posDrapeau2.abscisse]
+        = params.symboleDrapeau;
+
+    fichier.close();
+
+    return true;
+}
