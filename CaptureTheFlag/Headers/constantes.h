@@ -13,6 +13,7 @@
 const char kSymboleJoueur1 = 'X';
 const char kSymboleJoueur2 = 'Y';
 const char kSymboleArrivee = 'O';
+const char kSymboleGardes = 'M';
 const char kEmpty = ' ';
 constexpr char kMUR    = '#';
 
