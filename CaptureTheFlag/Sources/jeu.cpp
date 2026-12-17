@@ -310,3 +310,27 @@ void course2J(matrice2D & mat, const string & niveau, position & joueur1, positi
     else
         cout << "Bravo le joueur 2 a gagné";
 }
+
+void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur, position & drapeau,
+                ushort & nbcoup, const string & nomFichierConfig, vector<gardes> & listeGardes)
+{
+    nbcoup = 0;
+    parametres params;
+    if(nomFichierConfig!= " ")
+        initParams(params, nomFichierConfig);
+    initJeuFichier(nomFichier, mat, joueur, drapeau, params, listeGardes);
+
+    while(!(joueur == drapeau))
+    {
+        for (gardes garde : listeGardes) {
+            paterneGarde(mat, garde.posGarde, garde.nivGarde, garde.direction, params);
+        }
+        char mouv;
+        mouv =getch();
+        clearScreen();
+        moveToken(mat, mouv, joueur, nbcoup, params);
+        showmatrice2D(mat, params);
+    }
+    sonGagnant();
+    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+}
