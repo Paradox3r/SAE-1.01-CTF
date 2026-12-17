@@ -38,6 +38,7 @@ struct parametres {
     char symboleJoueur1  = kSymboleJoueur1;
     char symboleJoueur2  = kSymboleJoueur2;
     char symboleDrapeau = kSymboleArrivee;
+    char symboleGardes = kSymboleGardes;
     char symboleMur     = kMUR;
     char symboleVide    = kEmpty;
 
