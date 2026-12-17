@@ -272,7 +272,7 @@ void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
     if(nomFichierConfig!= " ")
         initParams(params, nomFichierConfig);
     genererLabyrinthe(mat, nbligne, nbcolonne, joueur, drapeau);
-    showmatrice2D(mat, params);
+    visionClair(mat, joueur, params);
     while(!(joueur == drapeau))
     {
 
@@ -287,15 +287,15 @@ void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
     cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
 }
 
-void course2J(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
-          position & joueur1, position & joueur2, position & drapeau, ushort & nbcoup, const string & nomFichierConfig)
+void course2J(matrice2D & mat, const string & niveau, position & joueur1, position & joueur2,
+              position & drapeau1, position & drapeau2, const string & nomFichierConfig)
 {
     parametres params;
     if(nomFichierConfig!= " ")
         initParams2J(params, nomFichierConfig);
-    genererLabyrinthe(mat, nbligne, nbcolonne, joueur1, drapeau);
+    initJeuFichier2J(niveau, mat, joueur1, joueur2, drapeau1, drapeau2, params);
     showmatrice2D(mat, params);
-    while(!((joueur1 == drapeau) || (joueur2 == drapeau)))
+    while(!((joueur1 == drapeau1) || (joueur2 == drapeau2)))
     {
 
         char mouv;
@@ -305,7 +305,7 @@ void course2J(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolo
         showmatrice2D(mat, params);
     }
     sonGagnant();
-    if (joueur1 == drapeau)
+    if (joueur1 == drapeau1)
         cout << "Bravo le joueur 1 a gagné";
     else
         cout << "Bravo le joueur 2 a gagné";
