@@ -5,13 +5,13 @@ joueur1:
   abscisse: 1
 joueur2:
   ordonnee: 0
-  abscisse: 67
+  abscisse: 69
 drapeau1:
   ordonnee: 70
   abscisse: 1
 drapeau2:
   ordonnee: 70
-  abscisse: 67
+  abscisse: 69
 grille: |
 #A###################################################################B#
 # #   #       #       #       #         #     #       #       #       #
