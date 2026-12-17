@@ -53,4 +53,10 @@ struct score {
     std::string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
 };
 
+struct gardes {
+    position posGarde;
+    std::string direction  = kDirectionGardeDefaut;
+    unsigned int nivGarde;
+};
+
 #endif // TYPE_H
