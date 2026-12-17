@@ -54,6 +54,9 @@ const std::map<std::string, char> kConfigDefaut = {
     {"symboleDrapeau", kSymboleArrivee}
 };
 
+//Constantes pour les gardes
+const std::string kDirectionGardeDefaut = "aucune";
+
 // ============================================================
 //  MENU & animation de démarrage (logo ASCII)
 // ============================================================
