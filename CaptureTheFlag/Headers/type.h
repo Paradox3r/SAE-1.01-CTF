@@ -50,7 +50,6 @@ struct parametres {
 struct score {
     std::string pseudo;
     unsigned nbCoups;
-    std::string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
 };
 
 struct gardes {
