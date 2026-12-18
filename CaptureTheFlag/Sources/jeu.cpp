@@ -264,7 +264,7 @@ void initParams2J (parametres & params, const string & nomFichierConfig)
     params.symboleVide = para["symboleVide"];
 }
 
-void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
+void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
           position & joueur, position & drapeau, ushort & nbcoup, const string & nomFichierConfig)
 {
     nbcoup = 0;
@@ -281,10 +281,20 @@ void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
         mouv =getch();
         clearScreen();
         moveToken(mat, mouv, joueur, nbcoup, params);
-        showmatrice2D(mat, params);
+        visionClair(mat, joueur, params);
     }
     sonGagnant();
     cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+    //Ajout du score
+    cout << "Entrez votre pseudo" << endl;
+    string pseudo;
+    cin >> pseudo;
+    score s;
+    s.pseudo = pseudo;
+    s.nbCoups = nbcoup;
+    vector<score> scores = chargerScores("/amuhome/r26005590/Documents/SAE_CTF _Bien/CaptureTheFlag/scores");
+    ajouterScore(scores, s);
+    sauvegarderScores("/amuhome/r26005590/Documents/SAE_CTF _Bien/CaptureTheFlag/scores", scores);
 }
 
 void course2J(matrice2D & mat, const string & niveau, position & joueur1, position & joueur2,
