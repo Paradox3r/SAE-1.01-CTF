@@ -35,11 +35,12 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
  * @param mat[in_out] : matrice a initialiser
  * @param posJoueur[in_out] : position du joueur
  * @param posDrapeau[in_out] : position du drapeau
+ * @param posLumiere[in_out] : position de l'interrupteur
  * @param params[in] : paramètre pour le niveux
  * @return renvoie False si le chargement a échoué True sinon
  */
 bool initJeuFichier (const std::string & nomFichier, matrice2D & mat, position & posJoueur,
-                    position & posDrapeau, const parametres & params);
+                    position & posDrapeau, position & posLumiere, const parametres & params, std::vector<gardes> LG);
 
 /**
  * @brief initJeuFichier2J : initialise la grille a partir d'un fichier pour 2 joueurs
