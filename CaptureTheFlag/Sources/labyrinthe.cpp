@@ -91,7 +91,7 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
 }
 
 bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJoueur,
-                    position & posDrapeau, const parametres & params)
+                    position & posDrapeau, position & posLumiere, const parametres & params, vector<gardes> LG)
 {
     ifstream fichier(nomFichier);
 
@@ -129,20 +129,29 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
     getline(fichier, ligne); // abscisse
     posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
 
+    // Lecture de la position de l'interrupeteur
+    getline(fichier, ligne); // lumiere:
+
+    getline(fichier, ligne); // ordonnee
+    posLumiere.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+    getline(fichier, ligne); // abscisse
+    posLumiere.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+
     // Lecture de la grille
     getline(fichier, ligne); // grille:
 
     mat.resize(nbLignes);
 
-    for (unsigned i = 0; i < nbLignes; i++)
+    for (unsigned i = 0; i < nbLignes; ++i)
     {
         getline(fichier, ligne);
 
         mat[i].resize(nbColonnes);
 
-        for (unsigned j = 0; j < nbColonnes; j++)
+        for (unsigned j = 0; j < nbColonnes; ++j)
         {
-            if (ligne[j + 2] == '#')
+            if (ligne[j] == '#')
                 mat[i][j] = params.symboleMur;
             else
                 mat[i][j] = params.symboleVide;
@@ -151,7 +160,7 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
 
     // Placement du joueur et du drapeau
     mat[posJoueur.ordonnee][posJoueur.abscisse]
-        = params.symboleJoueur;
+        = params.symboleJoueur1;
 
     mat[posDrapeau.ordonnee][posDrapeau.abscisse]
         = params.symboleDrapeau;
@@ -223,13 +232,13 @@ bool initJeuFichier2J (const string & nomFichier, matrice2D & mat, position & po
 
     mat.resize(nbLignes);
 
-    for (unsigned i = 0; i < nbLignes; i++)
+    for (unsigned i = 0; i < nbLignes; ++i)
     {
         getline(fichier, ligne);
 
         mat[i].resize(nbColonnes);
 
-        for (unsigned j = 0; j < nbColonnes; j++)
+        for (unsigned j = 0; j < nbColonnes; ++j)
         {
             if (ligne[j] == '#')
                 mat[i][j] = params.symboleMur;
