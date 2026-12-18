@@ -44,7 +44,7 @@ char getch();
 
 
 /**
- * @brief ppal : démarre le jeu et déroule le jeu
+ * @brief aleatoire : démarre le jeu et déroule le jeu
  * @param mat[in out] : matrice avec le labyrinthe et actualisé en temps réel
  * @param nbligne[in] : nombre de lignes de la matrice
  * @param nbcolonne[in] : nombre de colonnes de la matrice
@@ -53,7 +53,7 @@ char getch();
  * @param nbcoup[in out] : nombre des coups actualisé en temps réel
  * @param nomFichierConfig[in] : nom du fichier yaml
  */
-void ppal(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
+void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
           position & joueur, position & drapeau, ushort & nbcoup, const std::string & nomFichierConfig);
 
 /**
