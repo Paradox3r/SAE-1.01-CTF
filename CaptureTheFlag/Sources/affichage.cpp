@@ -57,6 +57,120 @@ void showmatrice2D (const matrice2D & mat, parametres & params)
     }
     cout << limite << endl;
 }
+void visionClair (const matrice2D & mat, position & joueur, parametres & params)
+{
+    string limite(mat[0].size(), '-');
+    cout << limite << endl;
+
+    for (size_t y = 0; y < mat.size(); ++y)
+    {
+        cout << '|';
+
+        for (size_t x = 0; x < mat[y].size(); ++x)
+        {
+            char val = params.symboleVide; //valeur par defaut si non visible
+
+            int dx = x - joueur.abscisse;
+            int dy = y - joueur.ordonnee;
+
+            // Distance maximale de 5 cases
+            if (dx * dx + dy * dy <= 25)
+            {
+                bool visible = true;
+
+                // Vérification des murs entre le joueur et la case
+                for (int i = 1; i < 5; ++i)
+                {
+                    unsigned xm = joueur.abscisse + dx * i / 5;
+                    unsigned ym = joueur.ordonnee + dy * i / 5;
+
+                    if (mat[ym][xm] == params.symboleMur)
+                        visible = false;
+                }
+
+                if (visible)
+                    val = mat[y][x];
+            }
+
+            // Affichage de la valeur
+            if (val == params.symboleJoueur1)
+                couleur(KRouge);
+            else if (val == params.symboleDrapeau)
+                couleur(KBleu);
+            else if (val == params.symboleLumiere)
+                couleur(KVert);
+            else if (val == params.symboleMur)
+                couleur(KMagenta);
+            else
+                couleur(KCyan);
+
+            cout << val;
+            couleur(KReset);
+        }
+
+        cout << '|' << endl;
+    }
+
+    cout << limite << endl;
+}
+
+
+void visionSombre (const matrice2D & mat, position & joueur, parametres & params)
+{
+    string limite(mat[0].size(), '-');
+    cout << limite << endl;
+
+    for (size_t y = 0; y < mat.size(); ++y)
+    {
+        cout << '|';
+
+        for (size_t x = 0; x < mat[y].size(); ++x)
+        {
+            char val = params.symboleVide; //valeur par defaut si non visible
+
+            int dx = x - joueur.abscisse;
+            int dy = y - joueur.ordonnee;
+
+            // Distance maximale de 2 cases
+            if (dx * dx + dy * dy <= 4)
+            {
+                bool visible = true;
+
+                // Vérification des murs entre le joueur et la case
+                for (int i = 1; i < 2; ++i)
+                {
+                    unsigned xm = joueur.abscisse + dx * i / 2;
+                    unsigned ym = joueur.ordonnee + dy * i / 2;
+
+                    if (mat[ym][xm] == params.symboleMur)
+                        visible = false;
+                }
+
+                if (visible)
+                    val = mat[y][x];
+            }
+
+            // Affichage de la valeur
+            if (val == params.symboleJoueur1)
+                couleur(KRouge);
+            else if (val == params.symboleLumiere)
+                couleur(KVert);
+            else if (val == params.symboleDrapeau)
+                couleur(KBleu);
+            else if (val == params.symboleMur)
+                couleur(KMagenta);
+            else
+                couleur(KCyan);
+
+            cout << val;
+            couleur(KReset);
+        }
+
+        cout << '|' << endl;
+    }
+
+    cout << limite << endl;
+}
 
 void afficherScores(const vector<score> & scores)
 {
