@@ -176,7 +176,7 @@ void afficherScores(const vector<score> & scores)
 {
     cout << "===== TOP 10 =====" << endl;
 
-    for (unsigned i = 0; i < scores.size(); i++)
+    for (size_t i = 0; i < scores.size(); i++)
     {
         cout << i + 1 << ". "
              << scores[i].pseudo << " : "
