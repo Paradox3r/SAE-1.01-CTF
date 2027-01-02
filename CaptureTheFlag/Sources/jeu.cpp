@@ -27,65 +27,91 @@ void initmat (matrice2D & mat, unsigned nbligne, unsigned nbColumn, position & p
 }
 
 
-void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup, const parametres & params)
+void moveToken (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup, const parametres & params, bool & sombre, bool & ouvert)
 {
     if(tolower(deplacement) == params.toucheHautJ1)
     {
-        if (pos.ordonnee == 0 || mat[pos.ordonnee-1][pos.abscisse] == params.symboleMur)
-        {
+        if (pos.ordonnee == 0 || mat[pos.ordonnee-1][pos.abscisse] == params.symboleMur) //mouvement illegal
             cout << "mouvement illégal" << endl;
+        else if (mat[pos.ordonnee-1][pos.abscisse] == params.symboleLumiere) //va sur l'interrupeteur
+        {
+            cout << "lumières rallumées" << endl;
+            sombre = false;  //on rallume les lumières
         }
+        else if (mat[pos.ordonnee-1][pos.abscisse] == params.symbolePorte && ouvert == false) //va sur la porte
+            cout << "la porte est fermée" << endl;
         else
         {
             mat[pos.ordonnee][pos.abscisse]=params.symboleVide;
             --pos.ordonnee;
             mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
-            ++nbCoup;
         }
     }
-    else if (tolower(deplacement) == params.toucheGaucheJ1)
+    else if(tolower(deplacement) == params.toucheGaucheJ1)
     {
         if (pos.abscisse == 0 || mat[pos.ordonnee][pos.abscisse-1] == params.symboleMur)
         {
             cout << "mouvement illégal" << endl;
         }
+        else if (mat[pos.ordonnee][pos.abscisse-1] == params.symboleLumiere)
+        {
+            cout << "lumières rallumées" << endl;
+            sombre = false;
+        }
+        else if (mat[pos.ordonnee][pos.abscisse-1] == params.symbolePorte && ouvert == false) //va sur la porte
+            cout << "la porte est fermée" << endl;
         else
         {
             mat[pos.ordonnee][pos.abscisse]=params.symboleVide;
             --pos.abscisse;
+            //symbole = mat[pos.ordonnee][pos.abscisse];
             mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
-            ++nbCoup;
         }
     }
-    else if (tolower(deplacement) == params.toucheBasJ1)
+    else if(tolower(deplacement) == params.toucheBasJ1)
     {
         if (pos.ordonnee+1 >= mat.size() || mat[pos.ordonnee+1][pos.abscisse] == params.symboleMur)
         {
             cout << "mouvement illégal" << endl;
         }
+        else if (mat[pos.ordonnee+1][pos.abscisse] == params.symboleLumiere)
+        {
+            cout << "lumières rallumées" << endl;
+            sombre = false;
+        }
+        else if (mat[pos.ordonnee+1][pos.abscisse] == params.symbolePorte && ouvert == false) //va sur la porte
+            cout << "la porte est fermée" << endl;
         else
         {
             mat[pos.ordonnee][pos.abscisse]=params.symboleVide;
             ++pos.ordonnee;
+            //symbole = mat[pos.ordonnee][pos.abscisse];
             mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
-            ++nbCoup;
         }
     }
-    else if (tolower(deplacement) == params.toucheDroiteJ1)
+    else if(tolower(deplacement) == params.toucheDroiteJ1)
     {
         if (pos.abscisse+1 >= mat[0].size() || mat[pos.ordonnee][pos.abscisse+1]== params.symboleMur)
         {
             cout << "mouvement illégal" << endl;
         }
+        else if (mat[pos.ordonnee][pos.abscisse+1] == params.symboleLumiere)
+        {
+            cout << "lumières rallumées" << endl;
+            sombre = false;
+        }
+        else if (mat[pos.ordonnee][pos.abscisse+1] == params.symbolePorte && ouvert == false) //va sur la porte
+            cout << "la porte est fermée" << endl;
         else
         {
             mat[pos.ordonnee][pos.abscisse]=params.symboleVide;
             ++pos.abscisse;
+            //symbole = mat[pos.ordonnee][pos.abscisse];
             mat[pos.ordonnee][pos.abscisse]=params.symboleJoueur1;
-            ++nbCoup;
         }
     }
 }
+
 
 void moveToken2J (matrice2D & mat, char deplacement, position & pos1,
                  position & pos2, const parametres & params)
@@ -236,39 +262,69 @@ map<string, char> chargerConfigYAML (const string & nomFichier, const map<string
 void initParams (parametres & params, const string & nomFichierConfig)
 {
     map<string, char> para = chargerConfigYAML(nomFichierConfig, kConfigDefaut);
-    params.toucheHaut = para["toucheHaut"];
-    params.toucheBas = para["toucheBas"];
-    params.toucheDroite = para["toucheDroite"];
-    params.toucheGauche = para["toucheGauche"];
+    //Touches
+    params.toucheHautJ1 = para["toucheHautJ1"];
+    params.toucheBasJ1 = para["toucheBasJ1"];
+    params.toucheDroiteJ1 = para["toucheDroiteJ1"];
+    params.toucheGaucheJ1 = para["toucheGaucheJ1"];
+
+    //Symboles
     params.symboleJoueur1 = para["symboleJoueur1"];
     params.symboleDrapeau = para["symboleDrapeau"];
     params.symboleMur = para["symboleMur"];
     params.symboleVide = para["symboleVide"];
+    params.symboleGardes = para["symboleGardes"];
+    params.symboleLumiere = para["symboleLumiere"];
+    params.symboleCle = para["symboleCle"];
+
+    //Couleurs
+    params.couleurJoueur1 = para["couleurJoueur1"];
+    params.couleurMur = para["couleurMur"];
+    params.couleurVide = para["couleurVide"];
+    params.couleurDrapeau = para["couleurDrapeau"];
+    params.couleurLumiere = para["couleurLumiere"];
+    params.couleurCle = para["couleurCle"];
 }
 
 void initParams2J (parametres & params, const string & nomFichierConfig)
 {
     map<string, char> para = chargerConfigYAML(nomFichierConfig, kConfigDefaut);
+    //Touches
     params.toucheHautJ1 = para["toucheHautJ1"];
     params.toucheBasJ1 = para["toucheBasJ1"];
     params.toucheDroiteJ1 = para["toucheDroiteJ1"];
     params.toucheGaucheJ1 = para["toucheGaucheJ1"];
-    params.symboleJoueur1 = para["symboleJoueur1"];
     params.toucheHautJ2 = para["toucheHautJ2"];
     params.toucheBasJ2 = para["toucheBasJ2"];
     params.toucheDroiteJ2 = para["toucheDroiteJ2"];
     params.toucheGaucheJ2 = para["toucheGaucheJ2"];
+
+    //Symboles
+    params.symboleJoueur1 = para["symboleJoueur1"];
     params.symboleJoueur2 = para["symboleJoueur2"];
     params.symboleDrapeau = para["symboleDrapeau"];
     params.symboleMur = para["symboleMur"];
     params.symboleVide = para["symboleVide"];
-}
+    params.symboleGardes = para["symboleGardes"];
+    params.symboleLumiere = para["symboleLumiere"];
+    params.symboleCle = para["symboleCle"];
 
+    //Couleurs
+    params.couleurJoueur1 = para["couleurJoueur1"];
+    params.couleurJoueur2 = para["couleurJoueur2"];
+    params.couleurMur = para["couleurMur"];
+    params.couleurVide = para["couleurVide"];
+    params.couleurDrapeau = para["couleurDrapeau"];
+    params.couleurLumiere = para["couleurLumiere"];
+    params.couleurCle = para["couleurCle"];
+}
 void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
           position & joueur, position & drapeau, ushort & nbcoup, const string & nomFichierConfig)
 {
     nbcoup = 0;
     parametres params;
+    bool sombre = false;
+    bool ouvert = false;
     if(nomFichierConfig!= " ")
         initParams(params, nomFichierConfig);
     genererLabyrinthe(mat, nbligne, nbcolonne, joueur, drapeau);
@@ -280,11 +336,12 @@ void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcol
         cout << "Saisissez un mouvement" << endl;
         mouv =getch();
         clearScreen();
-        moveToken(mat, mouv, joueur, nbcoup, params);
+        moveToken(mat, mouv, joueur, nbcoup, params, sombre, ouvert);
         visionClair(mat, joueur, params);
     }
     sonGagnant();
-    cout << "Vous avez gagné en " << nbcoup << " coups !"<< endl;
+    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+
     //Ajout du score
     cout << "Entrez votre pseudo" << endl;
     string pseudo;
@@ -296,7 +353,6 @@ void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcol
     ajouterScore(scores, s);
     sauvegarderScores("/amuhome/r26005590/Documents/SAE_CTF _Bien/CaptureTheFlag/scores", scores);
 }
-
 void course2J(matrice2D & mat, const string & niveau, position & joueur1, position & joueur2,
               position & drapeau1, position & drapeau2, const string & nomFichierConfig)
 {
@@ -322,38 +378,42 @@ void course2J(matrice2D & mat, const string & niveau, position & joueur1, positi
 }
 
 void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur, position & drapeau,
-                   ushort & nbcoup, const string & nomFichierConfig, vector<gardes> & listeGardes)
+                   ushort & nbcoup, const string & nomFichierConfig)
 {
     nbcoup = 0;
     parametres params;
     position lumiere;
+    position cle;
+    vector<gardes> listeGardes;
     vector<position> pieges;
     if(nomFichierConfig!= " ")
         initParams(params, nomFichierConfig);
-    initJeuFichier(nomFichier, mat, joueur, drapeau, lumiere, params, listeGardes, pieges);
+    initJeuFichier(nomFichier, mat, joueur, drapeau, lumiere, listeGardes, pieges, params);
     visionClair(mat, joueur, params);
-    bool sombre = false;
+    //showmatrice2D(mat, params);
+    bool sombre = false; //lumiere par defaut clair
+    bool ouvert = false; //porte par defaut fermée
     while(!(joueur == drapeau))
     {
         char mouv;
         mouv =getch();
         clearScreen();
-        moveToken(mat, mouv, joueur, nbcoup, params);
+        moveToken(mat, mouv, joueur, nbcoup, params, sombre, ouvert);
         for (const position & p : pieges)
         {
-            if(joueur == p)
+            if(joueur == p) //le joueur est sur un piege
             {
-                sombre = true;
+                sombre = true; //la lumiere s'eteint
                 break;
             }
         }
-        if (joueur == lumiere)
-            sombre = false;
-        if (sombre)
+        if (joueur == cle) //le joueur recupère la cle
+            ouvert = true; //la porte s'ouvre
+        if (sombre) //les lumieres sont eteintes
             visionSombre(mat, joueur, params);
         else
             visionClair(mat, joueur, params);
     }
     sonGagnant();
-    cout << "Vous avez gagné en " << nbcoup << " coups !"<< endl;
+    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
 }
