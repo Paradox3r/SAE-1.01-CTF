@@ -396,66 +396,48 @@ void course2J(matrice2D & mat, const string & niveau, position & joueur1, positi
         cout << "Bravo le joueur 2 a gagné";
 }
 
-void chargerNiveau(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
-               position & joueur, position & drapeau, ushort & nbcoup, const string & nomFichierConfig, vector<gardes> & listeGardes)
+void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur, position & drapeau,
+                   ushort & nbcoup, const string & nomFichierConfig)
 {
     nbcoup = 0;
+    unsigned tours = 0;
     parametres params;
-    bool sombre = false;
-    bool ouvert = false;
+    position lumiere;
+    position cle;
+    vector<gardes> listeGardes;
+    vector<position> pieges;
     if(nomFichierConfig!= " ")
         initParams(params, nomFichierConfig);
-    genererLabyrinthe(mat, nbligne, nbcolonne, joueur, drapeau);
-
-    listeGardes.clear(); // pas de gardes restants d'un autre niveau
-
-    const position depart = joueur;
-    const vector<gardes> gardesDepart = listeGardes;
-    unsigned compteur = 0;
-
-    clearScreen();
+    initJeuFichier(nomFichier, mat, joueur, drapeau, lumiere, listeGardes, pieges, params);
     visionClair(mat, joueur, params);
-    cout << "Saisissez un mouvement" << endl;
-
+    bool sombre = false; //lumiere par defaut clair
+    bool ouvert = false; //porte par defaut fermée
     while(!(joueur == drapeau))
     {
-        char mouv = getchDelai();
-        moveToken(mat, mouv, joueur, nbcoup, params, sombre, ouvert); // ne fait rien si mouv vaut 0
-        if (collisionGarde(joueur, listeGardes))
-            penaliteGarde(mat, joueur, depart, listeGardes, gardesDepart, nbcoup, params);
-
-        ++compteur;
-        if (compteur == kToursParPas) { // au tour des gardes
-            for (gardes & garde : listeGardes)
-                paterneGarde(mat, garde.posGarde, joueur, garde.nivGarde, garde.direction, params);
-            if (collisionGarde(joueur, listeGardes))
-                penaliteGarde(mat, joueur, depart, listeGardes, gardesDepart, nbcoup, params);
-            compteur = 0;
+        char mouv;
+        mouv =getch();
+        clearScreen();
+        moveToken(mat, mouv, joueur, nbcoup, params, sombre, ouvert);
+        for (const position & p : pieges)
+        {
+            if(joueur == p) //le joueur est sur un piege
+            {
+                sombre = true; //la lumiere s'eteint
+                break;
+            }
         }
-
-        if (mouv != 0 || compteur == 0) { // quelque chose a pu changer : on affiche
-            if (!(joueur == drapeau))
-                mat[drapeau.ordonnee][drapeau.abscisse] = params.symboleDrapeau;
-            for (const gardes & garde : listeGardes)
-                mat[garde.posGarde.ordonnee][garde.posGarde.abscisse] = params.symboleGardes;
-            clearScreen();
+        if (joueur == cle) //le joueur recupère la cle
+            ouvert = true; //la porte s'ouvre
+        if (sombre) //les lumieres sont eteintes
+            visionSombre(mat, joueur, params);
+        else if (tours % 20 <= 19 && 10 <= tours % 20) //il fait nuit
+            visionNuit(mat, joueur, params);
+        else //il fait jour
             visionClair(mat, joueur, params);
-            cout << "Saisissez un mouvement" << endl;
-        }
+        ++tours;
     }
     sonGagnant();
-    cout << "Vous avez gagné en " << nbcoup << " coups !" << endl;
-
-    //Ajout du score
-    cout << "Entrez votre pseudo" << endl;
-    string pseudo;
-    cin >> pseudo;
-    score s;
-    s.pseudo = pseudo;
-    s.nbCoups = nbcoup;
-    vector<score> scores = chargerScores("/amuhome/r26005590/Documents/SAE_CTF _Bien/CaptureTheFlag/scores");
-    ajouterScore(scores, s);
-    sauvegarderScores("/amuhome/r26005590/Documents/SAE_CTF _Bien/CaptureTheFlag/scores", scores);
+    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
 }
 
 void penaliteGarde(matrice2D & mat, position & joueur, const position & depart,
