@@ -338,7 +338,7 @@ void initParams2J (parametres & params, const string & nomFichierConfig)
     params.couleurCle = para["couleurCle"];
 }
 void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
-          position & joueur, position & drapeau, ushort & nbcoup, const string & nomFichierConfig, vector<gardes> & listeGardes)
+          position & joueur, position & drapeau, ushort & nbcoup, const string & nomFichierConfig)
 {
     nbcoup = 0;
     parametres params;
@@ -372,6 +372,7 @@ void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcol
     ajouterScore(scores, s);
     sauvegarderScores("/amuhome/r26005590/Documents/SAE_CTF _Bien/CaptureTheFlag/scores", scores);
 }
+
 void course2J(matrice2D & mat, const string & niveau, position & joueur1, position & joueur2,
               position & drapeau1, position & drapeau2, const string & nomFichierConfig)
 {
