@@ -186,10 +186,10 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
         garde.nivGarde = stoi(ligne.substr(ligne.find(':') + 1));
 
         getline(fichier, ligne);
-        garde.posGarde.abscisse = stoi(ligne.substr(ligne.find(':') + 1)); // à inverser avec les ordonnées
+        garde.posGarde.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
 
         getline(fichier, ligne);
-        garde.posGarde.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+        garde.posGarde.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
 
         getline(fichier, ligne);
         garde.direction = ligne.substr(ligne.find(':') + 2);
