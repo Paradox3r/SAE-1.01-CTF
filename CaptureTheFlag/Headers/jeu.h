@@ -60,7 +60,8 @@ char getchDelai();
  * @param nomFichierConfig[in] : nom du fichier yaml
  */
 void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
-          position & joueur, position & drapeau, ushort & nbcoup, const std::string & nomFichierConfig);
+          position & joueur, position & drapeau, ushort & nbcoup, 
+          const std::string & nomFichierConfig, std::vector<gardes> & listeGardes);
 
 /**
  * @brief chargerConfigYAML
