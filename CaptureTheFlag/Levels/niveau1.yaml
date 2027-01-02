@@ -9,11 +9,30 @@ drapeau:
 lumiere:
   ordonnee: 7
   abscisse: 1
+cle:
+  ordonnee: 3
+  abscisse: 45
+porte:
+  ordonnee: 16
+  abscisse: 47
 pieges:
-  ordonnee: 2
-  abscisse: 5
-  ordonnee: 2
-  abscisse: 29
+  ordonnee: 10
+  abscisse: 43
+  ordonnee: 6
+  abscisse: 11
+  ordonnee: 25
+  abscisse: 4
+  ordonnee: 29
+  abscisse: 37
+gardes:
+  niveau: 3
+  ordonnee: 5
+  abscisse: 31
+  direction: aucune
+  niveau: 3
+  ordonnee: 7
+  abscisse: 10
+  direction: aucune
 grille: |
 # ###########################################################
 #     #         #             #                     #       #
