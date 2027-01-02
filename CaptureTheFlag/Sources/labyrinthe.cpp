@@ -145,11 +145,10 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
     while (ligne.find("ordonnee") != string::npos) {
         position piege; // on créé un nouveau piege vide à chaque tour
 
-        getline(fichier, ligne);
-        piege.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+        piege.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
 
         getline(fichier, ligne);
-        piege.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+        piege.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
 
         pieges.push_back(piege); // la taille augmente de 1 pour le prochain piege
         getline(fichier, ligne); // soit piege suivant soit "grille:"
