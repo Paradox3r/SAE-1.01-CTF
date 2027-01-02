@@ -322,24 +322,37 @@ void course2J(matrice2D & mat, const string & niveau, position & joueur1, positi
 }
 
 void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur, position & drapeau,
-                ushort & nbcoup, const string & nomFichierConfig, vector<gardes> & listeGardes)
+                   ushort & nbcoup, const string & nomFichierConfig, vector<gardes> & listeGardes)
 {
     nbcoup = 0;
     parametres params;
+    position lumiere;
+    vector<position> pieges;
     if(nomFichierConfig!= " ")
         initParams(params, nomFichierConfig);
-    initJeuFichier(nomFichier, mat, joueur, drapeau, params, listeGardes);
-
+    initJeuFichier(nomFichier, mat, joueur, drapeau, lumiere, params, listeGardes, pieges);
+    visionClair(mat, joueur, params);
+    bool sombre = false;
     while(!(joueur == drapeau))
     {
-        for (gardes garde : listeGardes) {
-            paterneGarde(mat, garde.posGarde, garde.nivGarde, garde.direction, params);
-        }
         char mouv;
         mouv =getch();
         clearScreen();
         moveToken(mat, mouv, joueur, nbcoup, params);
-        showmatrice2D(mat, params);
+        for (const position & p : pieges)
+        {
+            if(joueur == p)
+            {
+                sombre = true;
+                break;
+            }
+        }
+        if (joueur == lumiere)
+            sombre = false;
+        if (sombre)
+            visionSombre(mat, joueur, params);
+        else
+            visionClair(mat, joueur, params);
     }
     sonGagnant();
     cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
