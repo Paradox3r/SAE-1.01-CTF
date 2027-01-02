@@ -28,6 +28,7 @@ using namespace std;
 using namespace sf;
 
 int main() {
+    srand(time(nullptr)); // change le hasard à chaque partie
     position Joueur1;
     position Joueur2;
     position Drapeau1;
