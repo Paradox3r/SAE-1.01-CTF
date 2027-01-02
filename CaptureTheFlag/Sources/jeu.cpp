@@ -355,5 +355,5 @@ void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur
             visionClair(mat, joueur, params);
     }
     sonGagnant();
-    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+    cout << "Vous avez gagné en " << nbcoup << " coups !"<< endl;
 }
