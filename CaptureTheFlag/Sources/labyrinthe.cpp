@@ -91,7 +91,7 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
 }
 
 bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJoueur,
-                    position & posDrapeau, position & posLumiere, const parametres & params, vector<gardes> LG)
+                    position & posDrapeau, position & posLumiere, const parametres & params, vector<gardes> & LG, vector<position> & pieges)
 {
     ifstream fichier(nomFichier);
 
@@ -129,7 +129,7 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
     getline(fichier, ligne); // abscisse
     posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
 
-    // Lecture de la position de l'interrupeteur
+    // Lecture de la position de l'interrupteur
     getline(fichier, ligne); // lumiere:
 
     getline(fichier, ligne); // ordonnee
@@ -138,6 +138,22 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
     getline(fichier, ligne); // abscisse
     posLumiere.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
 
+    getline(fichier, ligne); // pieges si il existe
+    if (ligne.find("pieges") != string::npos)
+        getline(fichier, ligne); // premier "ordonnee:"
+
+    while (ligne.find("ordonnee") != string::npos) {
+        position piege; // on créé un nouveau piege vide à chaque tour
+
+        getline(fichier, ligne);
+        piege.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+
+        getline(fichier, ligne);
+        piege.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+        pieges.push_back(piege); // la taille augmente de 1 pour le prochain piege
+        getline(fichier, ligne); // soit piege suivant soit "grille:"
+    }
     // Lecture de la grille
     getline(fichier, ligne); // grille:
 
@@ -158,12 +174,15 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
         }
     }
 
-    // Placement du joueur et du drapeau
+    // Placement du joueur et du drapeau et de l'interrupteur
     mat[posJoueur.ordonnee][posJoueur.abscisse]
         = params.symboleJoueur1;
 
     mat[posDrapeau.ordonnee][posDrapeau.abscisse]
         = params.symboleDrapeau;
+
+    mat[posLumiere.ordonnee][posLumiere.abscisse]
+        = params.symboleLumiere;
 
     fichier.close();
 
