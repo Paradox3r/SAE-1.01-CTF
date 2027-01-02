@@ -53,17 +53,42 @@ void transformationLogo(int i, BigL& d2, BigL& d3){
     d3[y3][x3] = kClettre[y3][x3]; // transforamtion d'un caractère du 2eme logo '+'
 }
 
-// affiche le menu (meme principe que afficherLogo)
-void afficherMenu()
+// animation complète du démarrage (code venant du main)
+void animationIntro()
 {
-    //cout << kCurseurHG;
-    couleur(KCyan);                       // tout le cadre en cyan
-    for (size_t i = 0; i < kMenu.size(); i++){
-        pause(50);
-        cout << kMenu[i] << endl;
+    // OUVRE IMAGE + Set le terminal de la dimension qu'il nous faut
+    cout << "\033[8;100;102t";
+    system("firefox --kiosk testimage.jpg &");
+    cout << kEffacer, kCurseurHG; // écran propre, curseur top left
+
+    // Phase 1: apparition ligne par ligne (ton code)
+    afficherLogo(kClettre, kPlus, kPlus, 80);
+
+    // Phase 2: les + deviennent des C
+    BigL d2 = kPlus; // copies modifiables
+    BigL d3 = kPlus;
+    cout << kCacherCurseur;
+    pause(50);
+    // Phase 3: animation transformation des logos +
+    for (int i = 0; i < kNbCases; i++) {
+        cout << kCurseurHG;
+        transformationLogo(i, d2, d3);
+        afficherLogo(kClettre, d2, d3, 0);
+        pause(10);
     }
-    couleur(KReset);
-    couleur(KGras);
-    cout << "VOTRE CHOIX: ";
-    couleur(KRouge);
+    // Phase 4: mini animation du titre
+    for (int i = 0; i < kTitre.size()+1; i++){
+        cout << kCurseurHG;
+        afficherLogo(kClettre, d2, d3, 0);
+        couleur(KBleu);
+        pause(80);
+        couleur(KGras);
+        couleur(KSouligne);
+        cout << '\t' << '\t' << '\t' << '\t' << kTitre.substr(0, i);
+        couleur(KReset);
+        couleur(KRouge);
+    }
+    cout << '\n';
+    cout << '\n';
+    cout << kMontrerCurseur;
 }

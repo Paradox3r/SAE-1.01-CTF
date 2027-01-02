@@ -24,7 +24,7 @@ void transformationLogo(int i, BigL& d2, BigL& d3);
 
 /**
  * @author A. Maiolo E. Rys L. Mas
- * @brief afficherMenu affiche le menu principal
+ * @brief animationIntro joue l'animation de démarrage (logos puis titre)
  */
-void afficherMenu();
+void animationIntro();
 #endif // ANIMATION_H

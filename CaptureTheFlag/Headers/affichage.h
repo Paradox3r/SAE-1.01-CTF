@@ -78,10 +78,4 @@ void afficherLogo(const BigL& l1, const BigL& l2, const BigL& l3, int delais);
  * @param [in,out]d3 : logo de droite
  */
 void transformationLogo(int i, BigL& d2, BigL& d3);
-
-/**
- * @author A. Maiolo E. Rys L. Mas
- * @brief afficherMenu affiche le menu principal
- */
-void afficherMenu();
 #endif // AFFICHAGE_H
