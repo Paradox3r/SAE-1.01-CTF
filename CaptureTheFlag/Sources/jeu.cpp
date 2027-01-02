@@ -396,7 +396,7 @@ void course2J(matrice2D & mat, const string & niveau, position & joueur1, positi
         cout << "Bravo le joueur 2 a gagné";
 }
 
-void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
+void chargerNiveau(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
                position & joueur, position & drapeau, ushort & nbcoup, const string & nomFichierConfig, vector<gardes> & listeGardes)
 {
     nbcoup = 0;
