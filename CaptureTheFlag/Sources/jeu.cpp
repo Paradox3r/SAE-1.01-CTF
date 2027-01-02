@@ -402,6 +402,7 @@ void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur
 {
     nbcoup = 0;
     unsigned tours = 0;
+    unsigned compteur = 0;
     parametres params;
     position lumiere;
     position cle;
@@ -410,15 +411,31 @@ void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur
     if(nomFichierConfig!= " ")
         initParams(params, nomFichierConfig);
     initJeuFichier(nomFichier, mat, joueur, drapeau, lumiere, listeGardes, pieges, params);
+    const position depart = joueur;
+    const vector<gardes> gardesDepart = listeGardes;
     visionClair(mat, joueur, params);
     bool sombre = false; //lumiere par defaut clair
     bool ouvert = false; //porte par defaut fermée
     while(!(joueur == drapeau))
     {
         char mouv;
-        mouv =getch();
-        clearScreen();
+        mouv =getchDelai();
+        if (mouv != 0)
+            clearScreen();
         moveToken(mat, mouv, joueur, nbcoup, params, sombre, ouvert);
+
+        //les gardes
+        if (collisionGarde(joueur, listeGardes))
+            penaliteGarde(mat, joueur, depart, listeGardes, gardesDepart, nbcoup, params);
+        ++compteur;
+        if (compteur == kToursParPas) {
+            for (gardes & garde : listeGardes)
+                paterneGarde(mat, garde.posGarde, joueur, garde.nivGarde, garde.direction, params);
+            if (collisionGarde(joueur, listeGardes))
+                penaliteGarde(mat, joueur, depart, listeGardes, gardesDepart, nbcoup, params);
+            compteur = 0;
+        }
+
         for (const position & p : pieges)
         {
             if(joueur == p) //le joueur est sur un piege
@@ -429,16 +446,30 @@ void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur
         }
         if (joueur == cle) //le joueur recupère la cle
             ouvert = true; //la porte s'ouvre
-        if (sombre) //les lumieres sont eteintes
-            visionSombre(mat, joueur, params);
-        else if (tours % 20 <= 19 && 10 <= tours % 20) //il fait nuit
-            visionNuit(mat, joueur, params);
-        else //il fait jour
-            visionClair(mat, joueur, params);
-        ++tours;
+
+        if (mouv != 0 || compteur == 0) // on affiche seulement si quelque chose a pu changer
+        {
+            // un garde efface la case qu'il quitte, on redessine
+            if (!(joueur == drapeau))
+                mat[drapeau.ordonnee][drapeau.abscisse] = params.symboleDrapeau;
+            mat[lumiere.ordonnee][lumiere.abscisse] = params.symboleLumiere;
+            for (const gardes & garde : listeGardes)
+                mat[garde.posGarde.ordonnee][garde.posGarde.abscisse] = params.symboleGardes;
+            if (mouv == 0)
+                clearScreen();
+
+            if (sombre) //les lumieres sont eteintes
+                visionSombre(mat, joueur, params);
+            else if (tours % 20 <= 19 && 10 <= tours % 20) //il fait nuit
+                visionNuit(mat, joueur, params);
+            else //il fait jour
+                visionClair(mat, joueur, params);
+        }
+        if (mouv != 0) //un tour = une touche
+            ++tours;
     }
     sonGagnant();
-    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+    cout << "Vous avez gagné en " << nbcoup << " coups !"<< endl;
 }
 
 void penaliteGarde(matrice2D & mat, position & joueur, const position & depart,
