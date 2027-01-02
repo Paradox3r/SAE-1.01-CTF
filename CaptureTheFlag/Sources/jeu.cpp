@@ -492,7 +492,7 @@ void penaliteGarde(matrice2D & mat, position & joueur, const position & depart,
         mat[listeGardes[i].posGarde.ordonnee][listeGardes[i].posGarde.abscisse] = params.symboleGardes ;
     }
 
-    mat[depart.ordonnee][depart.abscisse] = params.symboleJoueur ;
+    mat[depart.ordonnee][depart.abscisse] = params.symboleJoueur1 ;
 
     nbCoup = nbCoup + kPenaliteGarde ;
 }
