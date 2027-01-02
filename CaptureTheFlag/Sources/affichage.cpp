@@ -61,7 +61,6 @@ void visionClair (const matrice2D & mat, position & joueur, parametres & params)
 {
     string limite(mat[0].size(), '-');
     cout << limite << endl;
-
     for (size_t y = 0; y < mat.size(); ++y)
     {
         cout << '|';
@@ -94,15 +93,21 @@ void visionClair (const matrice2D & mat, position & joueur, parametres & params)
 
             // Affichage de la valeur
             if (val == params.symboleJoueur1)
-                couleur(KRouge);
+                couleur(params.couleurJoueur1);
+            else if (val == params.symboleJoueur2)
+                couleur(params.couleurJoueur2);
             else if (val == params.symboleDrapeau)
-                couleur(KBleu);
+                couleur(params.couleurDrapeau);
             else if (val == params.symboleLumiere)
-                couleur(KVert);
+                couleur(params.couleurLumiere);
             else if (val == params.symboleMur)
-                couleur(KMagenta);
+                couleur(params.couleurMur);
+            else if (val== params.symboleCle)
+                couleur(params.couleurCle);
+            else if (val== params.symbolePorte)
+                couleur(params.couleurPorte);
             else
-                couleur(KCyan);
+                couleur(params.couleurVide);
 
             cout << val;
             couleur(KReset);
@@ -119,7 +124,6 @@ void visionSombre (const matrice2D & mat, position & joueur, parametres & params
 {
     string limite(mat[0].size(), '-');
     cout << limite << endl;
-
     for (size_t y = 0; y < mat.size(); ++y)
     {
         cout << '|';
@@ -152,15 +156,21 @@ void visionSombre (const matrice2D & mat, position & joueur, parametres & params
 
             // Affichage de la valeur
             if (val == params.symboleJoueur1)
-                couleur(KRouge);
-            else if (val == params.symboleLumiere)
-                couleur(KVert);
+                couleur(params.couleurJoueur1);
+            else if (val == params.symboleJoueur2)
+                couleur(params.couleurJoueur2);
             else if (val == params.symboleDrapeau)
-                couleur(KBleu);
+                couleur(params.couleurDrapeau);
+            else if (val == params.symboleLumiere)
+                couleur(params.couleurLumiere);
             else if (val == params.symboleMur)
-                couleur(KMagenta);
+                couleur(params.couleurMur);
+            else if (val== params.symboleCle)
+                couleur(params.couleurCle);
+            else if (val== params.symbolePorte)
+                couleur(params.couleurPorte);
             else
-                couleur(KCyan);
+                couleur(params.couleurVide);
 
             cout << val;
             couleur(KReset);
@@ -172,11 +182,12 @@ void visionSombre (const matrice2D & mat, position & joueur, parametres & params
     cout << limite << endl;
 }
 
+
 void afficherScores(const vector<score> & scores)
 {
     cout << "===== TOP 10 =====" << endl;
 
-    for (size_t i = 0; i < scores.size(); i++)
+    for (size_t i = 0; i < scores.size(); ++i)
     {
         cout << i + 1 << ". "
              << scores[i].pseudo << " : "
