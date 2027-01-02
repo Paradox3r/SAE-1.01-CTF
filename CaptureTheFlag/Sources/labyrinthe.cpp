@@ -176,7 +176,7 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
     
     //Lecture des gardes
     
-    listeGardes.clear();
+    LG.clear();
     
     if (ligne.find("gardes") != string::npos)
         getline(fichier, ligne); // premier "niveau:"
@@ -194,7 +194,7 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
         getline(fichier, ligne);
         garde.direction = ligne.substr(ligne.find(':') + 2);
 
-        listeGardes.push_back(garde); // la taille augmente de 1 pour le prochain garde
+        LG.push_back(garde); // la taille augmente de 1 pour le prochain garde
         getline(fichier, ligne); // soit garde suivant soit "grille:"
     }
 

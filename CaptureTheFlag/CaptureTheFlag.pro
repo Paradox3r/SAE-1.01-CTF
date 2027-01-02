@@ -7,6 +7,7 @@ CONFIG -= app_bundle
 QMAKE_CXXFLAGS += -Wall -Wextra -pedantic
 
 SOURCES += \
+    Sources/menu.cpp \
     Sources/main.cpp \
     Sources/labyrinthe.cpp \
     Sources/affichage.cpp \
@@ -17,6 +18,7 @@ SOURCES += \
     Sources/animation.cpp
 
 HEADERS += \
+    En-têtes/menu.h \
     En-têtes/animation.h \
     En-têtes/type.h \
     En-têtes/constantes.h \
