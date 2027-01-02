@@ -239,6 +239,25 @@ char getch() {
     return buf;
 }
 
+// D'après getch (A. Casali)
+char getchDelai() {
+    char buf = 0;
+    struct termios old_tio, new_tio;
+
+    tcgetattr(STDIN_FILENO, &old_tio);
+    new_tio = old_tio;
+    new_tio.c_lflag &= ~(ICANON | ECHO);
+    new_tio.c_cc[VMIN] = 0;  // ne pas exiger de touche
+    new_tio.c_cc[VTIME] = 1; // attendre au plus 1 dixième de seconde
+    tcsetattr(STDIN_FILENO, TCSANOW, &new_tio);
+
+    if (read(STDIN_FILENO, &buf, 1) <= 0)
+        buf = 0; // aucune touche
+
+    tcsetattr(STDIN_FILENO, TCSANOW, &old_tio);
+    return buf;
+}
+
 map<string, char> chargerConfigYAML (const string & nomFichier, const map<string, char> & configDefaut)
 {
 
@@ -416,4 +435,29 @@ void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur
     }
     sonGagnant();
     cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+}
+
+void penaliteGarde(matrice2D & mat, position & joueur, const position & depart,
+                   vector<gardes> & listeGardes, const vector<gardes> & gardesDepart,
+                   ushort & nbCoup, const parametres & params){
+
+    cout << "vous avez été touché !" << endl;
+
+    mat[joueur.ordonnee][joueur.abscisse] = kEmpty ;
+
+    for (gardes & garde : listeGardes) {
+        mat[garde.posGarde.ordonnee][garde.posGarde.abscisse] = kEmpty ;
+    }
+
+    listeGardes = gardesDepart ;
+    joueur = depart ;
+
+
+    for (unsigned int i = 0; i < listeGardes.size(); ++i) {
+        mat[listeGardes[i].posGarde.ordonnee][listeGardes[i].posGarde.abscisse] = params.symboleGardes ;
+    }
+
+    mat[depart.ordonnee][depart.abscisse] = params.symboleJoueur ;
+
+    nbCoup = nbCoup + kPenaliteGarde ;
 }
