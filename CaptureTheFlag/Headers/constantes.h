@@ -14,12 +14,13 @@ const char kSymboleJoueur1 = 'X';
 const char kSymboleJoueur2 = 'Y';
 const char kSymboleArrivee = 'O';
 const char kSymboleGardes = 'M';
+const char kSymboleLumiere = 'L';
+const char kSymboleCle = 'C';
+const char kSymbolePorte = 'P';
 const char kEmpty = ' ';
 constexpr char kMUR    = '#';
 
 //Constante pour les couleurs
-const unsigned KGras    (1);
-const unsigned KSouligne (4);
 const unsigned KReset   (0);
 const unsigned KNoir    (30);
 const unsigned KRouge   (31);
@@ -50,9 +51,20 @@ const std::map<std::string, char> kConfigDefaut = {
     {"toucheBasJ1",      kToucheBasJ1Defaut},
     {"toucheGaucheJ1",   kToucheGaucheJ1Defaut},
     {"toucheDroiteJ1",   kToucheDroiteJ1Defaut},
-    {"symboleJoueur",  kSymboleJoueur1},
-    {"symboleDrapeau", kSymboleArrivee}
+    {"symboleJoueur1",  kSymboleJoueur1},
+    {"symboleJoueur2",  kSymboleJoueur2},
+    {"toucheHautJ2",     kToucheHautJ2Defaut},
+    {"toucheBasJ2",      kToucheBasJ2Defaut},
+    {"toucheGaucheJ2",   kToucheGaucheJ2Defaut},
+    {"toucheDroiteJ2",   kToucheDroiteJ2Defaut},
+    {"symboleDrapeau", kSymboleArrivee},
+    {"symboleGardes",  kSymboleGardes},
+    {"symboleLumiere",  kSymboleLumiere},
+    {"symboleCle",  kSymboleCle},
+    {"symboleVide",  kEmpty},
+    {"symbolePorte",  kSymbolePorte}
 };
+
 
 //Constantes pour les gardes
 const std::string kDirectionGardeDefaut = "aucune";
