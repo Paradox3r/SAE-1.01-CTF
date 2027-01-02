@@ -175,6 +175,9 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
     }
     
     //Lecture des gardes
+    
+    listeGardes.clear();
+    
     if (ligne.find("gardes") != string::npos)
         getline(fichier, ligne); // premier "niveau:"
 
