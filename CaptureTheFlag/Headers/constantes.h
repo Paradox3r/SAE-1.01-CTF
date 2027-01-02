@@ -68,6 +68,9 @@ const std::map<std::string, char> kConfigDefaut = {
 
 //Constantes pour les gardes
 const std::string kDirectionGardeDefaut = "aucune";
+const unsigned kPenaliteGarde = 5;
+const unsigned kRayonDetection = 4;
+const unsigned kToursParPas = 4;
 
 // ============================================================
 //  MENU & animation de démarrage (logo ASCII)
