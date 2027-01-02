@@ -21,6 +21,8 @@ const char kEmpty = ' ';
 constexpr char kMUR    = '#';
 
 //Constante pour les couleurs
+const unsigned KGras    (1);
+const unsigned KSouligne (4);
 const unsigned KReset   (0);
 const unsigned KNoir    (30);
 const unsigned KRouge   (31);
