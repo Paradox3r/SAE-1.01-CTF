@@ -42,6 +42,12 @@ void moveToken2J (matrice2D & mat, char deplacement,
  */
 char getch();
 
+/**
+ * @author A. Casali, A. Maiolo, E. Rys, L. Mas
+ * @brief getchDelai : déplacement des gardes sans appuyer sur une touche
+ * @return 
+ */
+char getchDelai();
 
 /**
  * @brief aleatoire : démarre le jeu et déroule le jeu
@@ -92,4 +98,19 @@ void course2J(matrice2D & mat, const std::string & niveau, position & joueur1, p
 
 void chargerNiveau(const std::string & nomFichier, matrice2D & mat, position & joueur, position & drapeau,
                    ushort & nbcoup, const std::string & nomFichierConfig);
+
+/**
+ * @brief penaliteGarde : replace le joueur et les gardes au départ et augmente le nombre de coups
+ * @param [in,out] mat : grille du jeu
+ * @param [in,out] joueur : position du joueur
+ * @param [in] depart : position de départ du joueur
+ * @param [in,out] listeGardes : gardes du niveau
+ * @param [in] gardesDepart : copie des gardes au début du niveau
+ * @param [in,out] nbCoup : nombre de coups joués
+ * @param [in] params : paramètres (symboles)
+ */
+void penaliteGarde(matrice2D & mat, position & joueur, const position & depart,
+                   std::vector<gardes> & listeGardes, const std::vector<gardes> & gardesDepart,
+                   ushort & nbCoup, const parametres & params);
+
 #endif // JEU_H
