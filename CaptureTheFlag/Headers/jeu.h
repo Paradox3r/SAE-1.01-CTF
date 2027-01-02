@@ -23,7 +23,7 @@ void initmat (matrice2D & mat, unsigned nbligne, unsigned nbColumn, position & p
  * @param nbCoup[in] : nombre de coups joués
  * @param params[in] : parametre du jeu
  */
-void moveToken (matrice2D & mat, char deplacement, position & pos, const parametres & params);
+void moveToken (matrice2D & mat, char deplacement, position & pos, const parametres & params, bool & sombre, bool & ouvert);
 
 /**
  * @brief moveToken2J : Fait bouger les joueur 2 joueurs
@@ -80,17 +80,16 @@ void initParams2J (parametres & params, const std::string & nomFichierConfig);
 /**
  * @brief course2J : démarre le jeu et déroule le jeu Course pour 2 Joueurs
  * @param mat[in out] : matrice avec le labyrinthe et actualisé en temps réel
- * @param nbligne[in] : nombre de lignes de la matrice
- * @param nbcolonne[in] : nombre de colonnes de la matrice
+ * @param niveau[in] : fichier yaml du niveau choisi
  * @param joueur1[in out] : position du joueur1 actualisé en temps réel
  * @param joueur2[in out] : position du joueur2 actualisé en temps réel
- * @param drapeau[in] : position du drapeau
- * @param nbcoup[in out] : nombre des coups actualisé en temps réel
+ * @param drapeau1[in] : position du drapeau1
+ * @param drapeau1[in] : position du drapeau2
  * @param nomFichierConfig[in] : nom du fichier yaml
  */
-void course2J(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
-              position & joueur1, position & joueur2, position & drapeau, ushort & nbcoup, const std::string & nomFichierConfig);
+void course2J(matrice2D & mat, const std::string & niveau, position & joueur1, position & joueur2,
+              position & drapeau1, position & drapeau2, const std::string & nomFichierConfig);
 
 void chargerNiveau(const std::string & nomFichier, matrice2D & mat, position & joueur, position & drapeau,
-                   ushort & nbcoup, const std::string & nomFichierConfig, std::vector<gardes> & listeGardes);
+                   ushort & nbcoup, const std::string & nomFichierConfig);
 #endif // JEU_H
