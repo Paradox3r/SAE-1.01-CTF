@@ -91,7 +91,7 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
 }
 
 bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJoueur,
-                    position & posDrapeau, position & posLumiere, const parametres & params, vector<gardes> & LG, vector<position> & pieges)
+                    position & posDrapeau, position & posLumiere, vector<gardes> & LG, vector<position> & pieges, const parametres & params)
 {
     ifstream fichier(nomFichier);
 
@@ -102,7 +102,8 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
 
     unsigned nbLignes;
     unsigned nbColonnes;
-
+    position cle; // creation de la cle
+    position porte; // creation de la porte
     // Lecture du nombre de lignes
     getline(fichier, ligne);
     nbLignes = stoi(ligne.substr(ligne.find(':') + 1));
@@ -138,6 +139,25 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
     getline(fichier, ligne); // abscisse
     posLumiere.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
 
+    getline(fichier, ligne); // cle si elle existe
+    if (ligne.find("cle") != string::npos)
+    {
+        getline(fichier, ligne); // premier "ordonnee:"
+        cle.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+        getline(fichier, ligne);
+        cle.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+
+        // Lecture de la position de la porte
+        getline(fichier, ligne); // porte:
+
+        getline(fichier, ligne); // ordonnee
+        porte.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+        getline(fichier, ligne); // abscisse
+        porte.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
+    }
+
     getline(fichier, ligne); // pieges si il existe
     if (ligne.find("pieges") != string::npos)
         getline(fichier, ligne); // premier "ordonnee:"
@@ -154,7 +174,6 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
         getline(fichier, ligne); // soit piege suivant soit "grille:"
     }
     // Lecture de la grille
-    getline(fichier, ligne); // grille:
 
     mat.resize(nbLignes);
 
@@ -173,7 +192,7 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
         }
     }
 
-    // Placement du joueur et du drapeau et de l'interrupteur
+    // Placement des objets
     mat[posJoueur.ordonnee][posJoueur.abscisse]
         = params.symboleJoueur1;
 
@@ -182,6 +201,12 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
 
     mat[posLumiere.ordonnee][posLumiere.abscisse]
         = params.symboleLumiere;
+
+    mat[cle.ordonnee][cle.abscisse]
+        = params.symboleCle;
+
+    mat[porte.ordonnee][porte.abscisse]
+        = params.symbolePorte;
 
     fichier.close();
 
