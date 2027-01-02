@@ -91,6 +91,6 @@ void initParams2J (parametres & params, const std::string & nomFichierConfig);
 void course2J(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcolonne,
               position & joueur1, position & joueur2, position & drapeau, ushort & nbcoup, const std::string & nomFichierConfig);
 
-void chargerNiveau(const string & nomFichier, matrice2D & mat, position & joueur, position & drapeau,
-                ushort & nbcoup, const string & nomFichierConfig, vector<gardes> & listeGardes);
+void chargerNiveau(const std::string & nomFichier, matrice2D & mat, position & joueur, position & drapeau,
+                   ushort & nbcoup, const std::string & nomFichierConfig, std::vector<gardes> & listeGardes);
 #endif // JEU_H
