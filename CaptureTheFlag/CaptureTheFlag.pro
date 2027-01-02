@@ -13,9 +13,11 @@ SOURCES += \
     Sources/jeu.cpp \
     Sources/chemin.cpp \
     Sources/scores.cpp \
-    Sources/musiques.cpp
+    Sources/musiques.cpp \
+    Sources/animation.cpp
 
 HEADERS += \
+    En-têtes/animation.h \
     En-têtes/type.h \
     En-têtes/constantes.h \
     En-têtes/labyrinthe.h \
@@ -23,7 +25,7 @@ HEADERS += \
     En-têtes/jeu.h \
     En-têtes/chemin.h \
     En-têtes/scores.h \
-    En-têtes/musiques.h
+    En-têtes/musiques.h \
 
 INCLUDEPATH += En-têtes
 
