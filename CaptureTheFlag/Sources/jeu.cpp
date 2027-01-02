@@ -284,7 +284,7 @@ void aleatoire(matrice2D & mat, const unsigned & nbligne, const unsigned & nbcol
         visionClair(mat, joueur, params);
     }
     sonGagnant();
-    cout << "Vous avez gagner en " << nbcoup << " coups !"<< endl;
+    cout << "Vous avez gagné en " << nbcoup << " coups !"<< endl;
     //Ajout du score
     cout << "Entrez votre pseudo" << endl;
     string pseudo;
