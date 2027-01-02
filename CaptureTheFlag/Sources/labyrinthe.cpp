@@ -171,8 +171,30 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
         piege.abscisse = stoi(ligne.substr(ligne.find(':') + 1));
 
         pieges.push_back(piege); // la taille augmente de 1 pour le prochain piege
-        getline(fichier, ligne); // soit piege suivant soit "grille:"
+        getline(fichier, ligne); // soit piege suivant soit "gardes"
     }
+    
+    //Lecture des gardes
+    if (ligne.find("gardes") != string::npos)
+        getline(fichier, ligne); // premier "niveau:"
+
+    while (ligne.find("niveau") != string::npos) {
+        gardes garde; // on créé un nouveau garde vide à chaque tour
+        garde.nivGarde = stoi(ligne.substr(ligne.find(':') + 1));
+
+        getline(fichier, ligne);
+        garde.posGarde.abscisse = stoi(ligne.substr(ligne.find(':') + 1)); // à inverser avec les ordonnées
+
+        getline(fichier, ligne);
+        garde.posGarde.ordonnee = stoi(ligne.substr(ligne.find(':') + 1));
+
+        getline(fichier, ligne);
+        garde.direction = ligne.substr(ligne.find(':') + 2);
+
+        listeGardes.push_back(garde); // la taille augmente de 1 pour le prochain garde
+        getline(fichier, ligne); // soit garde suivant soit "grille:"
+    }
+
     // Lecture de la grille
 
     mat.resize(nbLignes);
