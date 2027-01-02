@@ -39,19 +39,26 @@ struct parametres {
     char symboleJoueur2  = kSymboleJoueur2;
     char symboleDrapeau = kSymboleArrivee;
     char symboleGardes = kSymboleGardes;
+    char symboleLumiere = kSymboleLumiere;
+    char symboleCle = kSymboleCle;
     char symboleMur     = kMUR;
     char symboleVide    = kEmpty;
+    char symbolePorte    = kSymbolePorte;
 
-    unsigned couleurJoueur  = KRouge;
+    unsigned couleurJoueur1  = KRouge;
+    unsigned couleurJoueur2  = KBleu;
     unsigned couleurDrapeau = KBleu;
-    unsigned couleurMur     = KMagenta;
+    unsigned couleurMur = KMagenta;
+    unsigned couleurVide = KCyan;
+    unsigned couleurLumiere = KVert;
+    unsigned couleurCle = KJaune;
+    unsigned couleurPorte = KReset;
 };
 
 struct score {
     std::string pseudo;
     unsigned nbCoups;
 };
-
 struct gardes {
     position posGarde;
     std::string direction  = kDirectionGardeDefaut;
